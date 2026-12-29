@@ -1,7 +1,7 @@
 /**
  * Shared fetch wrapper for authenticated API calls.
  * - Uses `credentials: "include"` so the browser automatically sends the
- *   HttpOnly `zelmora_token` cookie (no localStorage!).
+ *   HttpOnly `shelvit_token` cookie (no localStorage!).
  * - If the backend responds with 401 (missing/expired/logged-out session),
  *   redirects the user to the login page.
  */

@@ -34,7 +34,7 @@ const Navbar = ({ theme = "light", onToggleTheme }) => {
     const [isBagOpen, setIsBagOpen] = useState(false);
     const [bagCount, setBagCount] = useState(() => {
         try {
-            return JSON.parse(localStorage.getItem("zelmora-bag") || "[]").length;
+            return JSON.parse(localStorage.getItem("shelvit-bag") || "[]").length;
         } catch {
             return 0;
         }
@@ -43,14 +43,14 @@ const Navbar = ({ theme = "light", onToggleTheme }) => {
     useEffect(() => {
         function syncBagCount() {
             try {
-                const items = JSON.parse(localStorage.getItem("zelmora-bag") || "[]");
+                const items = JSON.parse(localStorage.getItem("shelvit-bag") || "[]");
                 setBagCount(items.length);
             } catch {
                 setBagCount(0);
             }
         }
-        window.addEventListener("zelmora-bag-updated", syncBagCount);
-        return () => window.removeEventListener("zelmora-bag-updated", syncBagCount);
+        window.addEventListener("shelvit-bag-updated", syncBagCount);
+        return () => window.removeEventListener("shelvit-bag-updated", syncBagCount);
     }, []);
 
     const { user: authUser, isSignedIn, clearUser } = useAuth();
@@ -191,11 +191,11 @@ const Navbar = ({ theme = "light", onToggleTheme }) => {
                 >
                     <img
                         src="/icon.png"
-                        alt="Zelmora Logo"
+                        alt="Shelvit Logo"
                         className="navLogo"
                     />
                     <div className="nav-title-container">
-                        <h1 className="navbar-title-container">Zelmora</h1>
+                        <h1 className="navbar-title-container">Shelvit</h1>
                         <p className="navbar-subtitle-container">
                             Find It. Reserve It. Buy It Locally.
                         </p>

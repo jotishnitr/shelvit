@@ -28,7 +28,7 @@ export default function SearchProductResults({
     const [bookedIds, setBookedIds] = useState([]);
     const [bagKeys, setBagKeys] = useState(() => {
         try {
-            const items = JSON.parse(localStorage.getItem("zelmora-bag") || "[]");
+            const items = JSON.parse(localStorage.getItem("shelvit-bag") || "[]");
             return items.map((i) => i.inventory_id ?? i.id);
         } catch {
             return [];
@@ -75,7 +75,7 @@ export default function SearchProductResults({
         const key = getItemKey(item);
         let current = [];
         try {
-            current = JSON.parse(localStorage.getItem("zelmora-bag") || "[]");
+            current = JSON.parse(localStorage.getItem("shelvit-bag") || "[]");
         } catch {
             current = [];
         }
@@ -84,9 +84,9 @@ export default function SearchProductResults({
             ? current.filter((i) => (i.inventory_id ?? i.id) !== key)
             : [...current, item];
 
-        localStorage.setItem("zelmora-bag", JSON.stringify(updated));
+        localStorage.setItem("shelvit-bag", JSON.stringify(updated));
         setBagKeys(updated.map((i) => i.inventory_id ?? i.id));
-        window.dispatchEvent(new Event("zelmora-bag-updated"));
+        window.dispatchEvent(new Event("shelvit-bag-updated"));
     }
 
     function handleToggleAlert(groupKey) {

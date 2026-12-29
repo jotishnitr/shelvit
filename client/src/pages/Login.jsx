@@ -73,9 +73,9 @@ export default function Login() {
             <header className="log-header">
                 <div className="log-header-inner">
                     <Link to="/dashboard" className="log-brand">
-                        <img src="/icon.png" alt="Zelmora Logo" className="log-logo" />
+                        <img src="/icon.png" alt="Shelvit Logo" className="log-logo" />
                         <div className="log-brand-text">
-                            <span className="log-brand-name">Zelmora</span>
+                            <span className="log-brand-name">Shelvit</span>
                             <span className="log-brand-tagline">
                                 Find It. Reserve It. Buy It Locally.
                             </span>
@@ -95,9 +95,9 @@ export default function Login() {
             <main className="log-main">
                 <div className="log-split-card">
                     {/* Left Column: Login Form */}
-                    <section className="log-form-col" aria-label="Sign in to Zelmora">
+                    <section className="log-form-col" aria-label="Sign in to Shelvit">
                         <div className="log-form-header">
-                            <h1 className="log-title">Welcome back to Zelmora</h1>
+                            <h1 className="log-title">Welcome back to Shelvit</h1>
                             <p className="log-subtitle">
                                 Sign in to manage your local pickup bookings, price alerts,
                                 and digital passes.
@@ -203,7 +203,7 @@ export default function Login() {
                         </form>
 
                         <p className="log-bottom-prompt">
-                            New to Zelmora?{" "}
+                            New to Shelvit?{" "}
                             <Link to="/register" className="log-signup-link">
                                 Create an account
                             </Link>
@@ -211,11 +211,11 @@ export default function Login() {
                     </section>
 
                     {/* Right Column: Trust Panel */}
-                    <aside className="log-info-col" aria-label="Zelmora Guarantee">
+                    <aside className="log-info-col" aria-label="Shelvit Guarantee">
                         <div className="log-info-top">
                             <span className="log-guarantee-pill">
                                 <span className="log-guarantee-dot" />
-                                Zelmora Zero-Walkaway Guarantee
+                                Shelvit Zero-Walkaway Guarantee
                             </span>
 
                             <h2 className="log-info-title">
@@ -283,7 +283,7 @@ export default function Login() {
             {/* Footer */}
             <footer className="log-footer">
                 <div className="log-footer-inner">
-                    <span>© 2026 Zelmora. Local pickup bookings guaranteed.</span>
+                    <span>© 2026 Shelvit. Local pickup bookings guaranteed.</span>
                     <div className="log-footer-links">
                         <span>Pickup Guarantee</span>
                         <span>Privacy &amp; Terms</span>

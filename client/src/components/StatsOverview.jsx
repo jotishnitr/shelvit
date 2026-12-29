@@ -48,7 +48,7 @@ export default function StatsOverview({
                     <div className="stat-subtitle">Booking Deposit Paid</div>
                 </div>
 
-                <div className="stat-footnote">Protected by Zelmora Refund Guarantee</div>
+                <div className="stat-footnote">Protected by Shelvit Refund Guarantee</div>
             </div>
 
             {/* Card 3: Tracked Products */}

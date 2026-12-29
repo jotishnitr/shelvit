@@ -71,7 +71,7 @@ async function handleLogin(req, res, requiredRole = null) {
         );
 
         // Store token in an HttpOnly cookie (JavaScript cannot read/tamper with it)
-        res.cookie("zelmora_token", token, {
+        res.cookie("shelvit_token", token, {
             httpOnly: true,
             sameSite: "lax",
             secure: process.env.NODE_ENV === "production",

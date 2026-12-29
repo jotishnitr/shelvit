@@ -105,9 +105,9 @@ export default function Register() {
             <header className="reg-header">
                 <div className="reg-header-inner">
                     <Link to="/dashboard" className="reg-brand">
-                        <img src="/icon.png" alt="Zelmora Logo" className="reg-logo" />
+                        <img src="/icon.png" alt="Shelvit Logo" className="reg-logo" />
                         <div className="reg-brand-text">
-                            <span className="reg-brand-name">Zelmora</span>
+                            <span className="reg-brand-name">Shelvit</span>
                             <span className="reg-brand-tagline">
                                 Find It. Reserve It. Buy It Locally.
                             </span>
@@ -130,9 +130,9 @@ export default function Register() {
             <main className="reg-main">
                 <div className="reg-grid">
                     {/* Left: Registration Form Card */}
-                    <section className="reg-form-card" aria-label="Create Zelmora Account">
+                    <section className="reg-form-card" aria-label="Create Shelvit Account">
                         <div className="reg-form-header">
-                            <h1 className="reg-title">Create your Zelmora account</h1>
+                            <h1 className="reg-title">Create your Shelvit account</h1>
                             <p className="reg-subtitle">
                                 Find real-time local stock, lock in prices, and reserve items
                                 for express counter pickup.
@@ -287,7 +287,7 @@ export default function Register() {
                                     onChange={(e) => setAgreed(e.target.checked)}
                                 />
                                 <span>
-                                    I agree to Zelmora&apos;s{" "}
+                                    I agree to Shelvit&apos;s{" "}
                                     <span className="reg-terms-link">Terms of Service</span>{" "}
                                     and{" "}
                                     <span className="reg-terms-link">
@@ -324,13 +324,13 @@ export default function Register() {
                     </section>
 
                     {/* Right: Benefits Panel */}
-                    <aside className="reg-info-card" aria-label="Why shoppers choose Zelmora">
+                    <aside className="reg-info-card" aria-label="Why shoppers choose Shelvit">
                         <span className="reg-network-pill">
                             <span className="reg-network-dot" />
                             VERIFIED LOCAL NETWORK
                         </span>
 
-                        <h2 className="reg-info-title">Why shoppers choose Zelmora</h2>
+                        <h2 className="reg-info-title">Why shoppers choose Shelvit</h2>
 
                         <div className="reg-benefits-list">
                             <div className="reg-benefit-item">
@@ -384,7 +384,7 @@ export default function Register() {
             {/* Footer */}
             <footer className="reg-footer">
                 <div className="reg-footer-inner">
-                    <span>© 2026 Zelmora. Local pickup bookings guaranteed.</span>
+                    <span>© 2026 Shelvit. Local pickup bookings guaranteed.</span>
                     <div className="reg-footer-links">
                         <span>Pickup Guarantee</span>
                         <span>Privacy &amp; Terms</span>

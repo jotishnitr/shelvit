@@ -64,12 +64,12 @@ function App() {
   const isPartner = !authLoading && user?.role === "partner";
 
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("zelmora-theme") || "light";
+    return localStorage.getItem("shelvit-theme") || "light";
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("zelmora-theme", theme);
+    localStorage.setItem("shelvit-theme", theme);
   }, [theme]);
 
   function toggleTheme() {

@@ -111,11 +111,11 @@ export default function QrScannerModal({ isOpen, onClose, onCompleted }) {
         }
 
         const timer = setTimeout(() => {
-            const el = document.getElementById("zelmora-qr-reader");
+            const el = document.getElementById("shelvit-qr-reader");
             if (!el) return;
 
             const scanner = new Html5QrcodeScanner(
-                "zelmora-qr-reader",
+                "shelvit-qr-reader",
                 {
                     fps: 10,
                     qrbox: { width: 220, height: 220 },
@@ -187,7 +187,7 @@ export default function QrScannerModal({ isOpen, onClose, onCompleted }) {
                 {!verifiedBooking && !successMsg && (
                     <>
                         <div className="qsm-scanner-wrap">
-                            <div id="zelmora-qr-reader" />
+                            <div id="shelvit-qr-reader" />
                         </div>
 
                         <form

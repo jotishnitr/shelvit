@@ -87,12 +87,12 @@
   background-color: #f8fafc;
 }
 
-#zelmora-qr-reader {
+#shelvit-qr-reader {
   border: none !important;
   width: 100% !important;
 }
 
-#zelmora-qr-reader button {
+#shelvit-qr-reader button {
   padding: 7px 14px;
   border-radius: 8px;
   border: 1px solid #005d52;

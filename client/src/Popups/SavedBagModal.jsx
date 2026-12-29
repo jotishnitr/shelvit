@@ -24,7 +24,7 @@ export default function SavedBagModal({ isOpen, onClose, userId }) {
 
     function loadBag() {
         try {
-            setBagItems(JSON.parse(localStorage.getItem("zelmora-bag") || "[]"));
+            setBagItems(JSON.parse(localStorage.getItem("shelvit-bag") || "[]"));
         } catch {
             setBagItems([]);
         }
@@ -69,8 +69,8 @@ export default function SavedBagModal({ isOpen, onClose, userId }) {
             (item) => (item.inventory_id ?? item.id) !== key
         );
         setBagItems(updated);
-        localStorage.setItem("zelmora-bag", JSON.stringify(updated));
-        window.dispatchEvent(new Event("zelmora-bag-updated"));
+        localStorage.setItem("shelvit-bag", JSON.stringify(updated));
+        window.dispatchEvent(new Event("shelvit-bag-updated"));
     }
 
     async function handleUnsaveStore(storeId) {
@@ -87,7 +87,7 @@ export default function SavedBagModal({ isOpen, onClose, userId }) {
                 setSavedStores((prev) =>
                     prev.filter((s) => Number(s.store_id) !== Number(storeId))
                 );
-                window.dispatchEvent(new Event("zelmora-stores-updated"));
+                window.dispatchEvent(new Event("shelvit-stores-updated"));
             }
         } catch (err) {
             console.error("Error removing saved store:", err);

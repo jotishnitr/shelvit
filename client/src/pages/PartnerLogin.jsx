@@ -82,11 +82,11 @@ export default function PartnerLogin() {
                     <Link to="/dashboard" className="log-brand">
                         <img
                             src="/icon.png"
-                            alt="Zelmora Logo"
+                            alt="Shelvit Logo"
                             className="log-logo"
                         />
                         <div className="log-brand-text">
-                            <span className="log-brand-name">Zelmora</span>
+                            <span className="log-brand-name">Shelvit</span>
                             <span className="log-brand-tagline">
                                 Store Partner Portal
                             </span>
@@ -276,12 +276,12 @@ export default function PartnerLogin() {
                     {/* Right Column: Partner Trust Panel */}
                     <aside
                         className="log-info-col"
-                        aria-label="Zelmora Partner Benefits"
+                        aria-label="Shelvit Partner Benefits"
                     >
                         <div className="log-info-top">
                             <span className="log-guarantee-pill">
                                 <span className="log-guarantee-dot" />
-                                Zelmora Merchant Network
+                                Shelvit Merchant Network
                             </span>
 
                             <h2 className="log-info-title">
@@ -353,7 +353,7 @@ export default function PartnerLogin() {
             <footer className="log-footer">
                 <div className="log-footer-inner">
                     <span>
-                        © 2026 Zelmora Partner Network. Built for local stores.
+                        © 2026 Shelvit Partner Network. Built for local stores.
                     </span>
                     <div className="log-footer-links">
                         <span>Merchant Guide</span>

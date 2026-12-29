@@ -21,7 +21,7 @@ const logout = async (req, res) => {
             );
         }
 
-        res.clearCookie("zelmora_token", {
+        res.clearCookie("shelvit_token", {
             httpOnly: true,
             sameSite: "lax",
             secure: process.env.NODE_ENV === "production",

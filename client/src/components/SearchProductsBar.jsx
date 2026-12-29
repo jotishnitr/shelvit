@@ -11,7 +11,7 @@ import {
 } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
 
-const RECENT_KEY = "zelmora-recent-searches";
+const RECENT_KEY = "shelvit-recent-searches";
 
 export default function SearchProductsBar({
     initialQuery = "Sony WH-1000XM5 Wireless Headphones",

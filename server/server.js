@@ -69,7 +69,7 @@ app.use("/api", getSearchedProductsRoutes);
 
 // Base routes
 app.get("/", (req, res) => {
-    res.send("Zelmora API Server is running");
+    res.send("Shelvit API Server is running");
 });
 
 app.get("/api/health", (req, res) => {

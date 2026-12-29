@@ -1,7 +1,7 @@
 {
-  "name": "zelmora-server",
+  "name": "shelvit-server",
   "version": "1.0.0",
-  "description": "Backend API server for Zelmora",
+  "description": "Backend API server for Shelvit",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {

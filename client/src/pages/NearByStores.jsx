@@ -105,9 +105,9 @@ export default function NearByStores({ onBrowseStore }) {
 
     useEffect(() => {
         loadSavedStoreIds();
-        window.addEventListener("zelmora-stores-updated", loadSavedStoreIds);
+        window.addEventListener("shelvit-stores-updated", loadSavedStoreIds);
         return () =>
-            window.removeEventListener("zelmora-stores-updated", loadSavedStoreIds);
+            window.removeEventListener("shelvit-stores-updated", loadSavedStoreIds);
     }, [userId]);
 
     async function handleToggleSaveStore(storeId) {

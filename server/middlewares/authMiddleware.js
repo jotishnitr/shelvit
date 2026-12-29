@@ -19,7 +19,7 @@ function getTokenFromCookie(cookieHeader, name) {
 }
 
 function extractToken(req) {
-    const cookieToken = getTokenFromCookie(req.headers.cookie, "zelmora_token");
+    const cookieToken = getTokenFromCookie(req.headers.cookie, "shelvit_token");
     if (cookieToken) return cookieToken;
 
     const authHeader = req.headers.authorization;

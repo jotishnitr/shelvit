@@ -177,12 +177,12 @@ const RetailerNavbar = ({
                 >
                     <img
                         src="/icon.png"
-                        alt="Zelmora Logo"
+                        alt="Shelvit Logo"
                         className="navLogo"
                     />
                     <div className="nav-title-container">
                         <div className="rnav-brand-row">
-                            <h1 className="navbar-title-container">Zelmora</h1>
+                            <h1 className="navbar-title-container">Shelvit</h1>
                             <span className="rnav-partner-badge">
                                 Partner Portal
                             </span>
