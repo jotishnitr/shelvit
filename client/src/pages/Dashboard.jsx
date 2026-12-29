@@ -8,6 +8,7 @@ import ActiveReservations from "../components/ActiveReservations";
 import PriceRadar from "../components/PriceRadar";
 import QrPassModal from "../Popups/QrPassModal";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh, onDataRefresh } from "../utils/refreshBus";
 
 function formatExpiry(remainingSeconds, expiresAt, createdAt) {
     let totalSeconds =
@@ -108,6 +109,9 @@ function mapRadarToCard(row) {
         id: row.id,
         product_id: row.product_id,
         store_id: row.store_id,
+        store_name: row.store_name || "",
+        inventory_id: row.inventory_id,
+        stock_count: row.stock_count,
         badgeText: row.badge_text || "Alert",
         badgeType: row.badge_type || "warning",
         metaText: row.store_name
@@ -144,9 +148,14 @@ function Dashboard({ onQuickSearch }) {
     const [radarAlerts, setRadarAlerts] = useState([]);
     const [savedStores, setSavedStores] = useState([]);
     const [qrBooking, setQrBooking] = useState(null);
+    const [refreshKey, setRefreshKey] = useState(0);
 
     const { user: savedUser, isSignedIn } = useAuth();
     const userId = savedUser?.id;
+
+    useEffect(() => {
+        return onDataRefresh(() => setRefreshKey((k) => k + 1));
+    }, []);
 
     function requireAuth() {
         if (!isSignedIn) {
@@ -190,7 +199,7 @@ function Dashboard({ onQuickSearch }) {
 
     useEffect(() => {
         loadDashboardData();
-    }, [isSignedIn, userId]);
+    }, [isSignedIn, userId, refreshKey]);
 
     async function handleBookingAction(item, action) {
         if (!requireAuth()) return;
@@ -233,6 +242,7 @@ function Dashboard({ onQuickSearch }) {
                             : card
                     )
                 );
+                emitDataRefresh();
             } catch (error) {
                 console.error("Error extending booking:", error);
             }
@@ -250,12 +260,12 @@ function Dashboard({ onQuickSearch }) {
     }
 
     async function handleRadarBook(item) {
-        if (!requireAuth()) return;
-        if (!item.product_id) {
+        if (!requireAuth()) return false;
+        if (!item.inventory_id && !(item.store_id && item.product_id)) {
             navigate(
                 `/search-products?q=${encodeURIComponent(item.productName || "")}`
             );
-            return;
+            return false;
         }
 
         try {
@@ -265,8 +275,9 @@ function Dashboard({ onQuickSearch }) {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        product_id: item.product_id,
-                        store_id: item.store_id,
+                        inventory_id: item.inventory_id || undefined,
+                        product_id: item.product_id || undefined,
+                        store_id: item.store_id || undefined,
                     }),
                 }
             );
@@ -274,15 +285,30 @@ function Dashboard({ onQuickSearch }) {
             const data = await response.json();
             if (!response.ok) {
                 alert(data.error || "Could not book this item.");
-                return;
+                return false;
             }
 
             alert(`Booked! Pass ID: ${data.booking.booking_code}`);
-            loadDashboardData();
+            emitDataRefresh();
+            return true;
         } catch (error) {
             console.error("Error booking radar item:", error);
+            alert("Server is temporarily unavailable. Please try again in a moment.");
+            return false;
         }
     }
+
+    const savedStoreIds = new Set(savedStores.map((s) => Number(s.store_id)));
+    const savedStoreNames = new Set(
+        savedStores.map((s) => (s.name || "").trim().toLowerCase()).filter(Boolean)
+    );
+    const filteredRadarAlerts = radarAlerts.filter((alert) => {
+        if (alert.store_id && savedStoreIds.has(Number(alert.store_id))) {
+            return true;
+        }
+        const alertStoreName = (alert.store_name || "").trim().toLowerCase();
+        return alertStoreName ? savedStoreNames.has(alertStoreName) : false;
+    });
 
     return (
         <div>
@@ -295,7 +321,7 @@ function Dashboard({ onQuickSearch }) {
             <StatsOverview
                 holds_count={summary.bookings_count}
                 holds_deposits_escrowed={summary.total_advance_paid}
-                products_count={radarAlerts.length}
+                products_count={filteredRadarAlerts.length}
                 retailers_count={savedStores.length}
                 city={savedUser?.city || "Nearby Area"}
             />
@@ -304,8 +330,8 @@ function Dashboard({ onQuickSearch }) {
                 onActionClick={handleBookingAction}
             />
             <PriceRadar
-                watchlistCount={radarAlerts.length}
-                alerts={radarAlerts.length > 0 ? radarAlerts : undefined}
+                watchlistCount={filteredRadarAlerts.length}
+                alerts={filteredRadarAlerts}
                 onManageWatchlist={() => requireAuth()}
                 onItemAction={handleRadarBook}
             />

@@ -65,13 +65,18 @@ export default function PriceRadar({
     onItemAction,
 }) {
     const [bookedIds, setBookedIds] = useState([]);
+    const [loadingId, setLoadingId] = useState(null);
 
-    const handleButtonClick = (item) => {
-        if (item.buttonType !== "outline-arrow" && !bookedIds.includes(item.id)) {
-            setBookedIds([...bookedIds, item.id]);
-        }
-        if (onItemAction) {
-            onItemAction(item);
+    const handleButtonClick = async (item) => {
+        if (!onItemAction || loadingId === item.id || bookedIds.includes(item.id)) return;
+        setLoadingId(item.id);
+        try {
+            const result = await onItemAction(item);
+            if (result === true && item.buttonType !== "outline-arrow") {
+                setBookedIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
+            }
+        } finally {
+            setLoadingId(null);
         }
     };
 
@@ -111,7 +116,22 @@ export default function PriceRadar({
 
             {/* Alerts List */}
             <div className="radar-items-list">
-                {alerts.map((item) => {
+                {alerts.length === 0 ? (
+                    <div
+                        className="radar-item-row"
+                        style={{
+                            justifyContent: "center",
+                            textAlign: "center",
+                            padding: "28px 16px",
+                            color: "var(--text-secondary, #64748b)",
+                        }}
+                    >
+                        <p style={{ margin: 0, fontSize: "0.95rem" }}>
+                            No price drops or restock alerts from your saved stores yet.
+                        </p>
+                    </div>
+                ) : (
+                alerts.map((item) => {
                     const isBooked = bookedIds.includes(item.id);
 
                     return (
@@ -161,19 +181,32 @@ export default function PriceRadar({
                                     className={`radar-action-btn radar-btn-${item.buttonType} ${
                                         isBooked ? "is-booked" : ""
                                     }`}
+                                    disabled={isBooked || loadingId === item.id}
                                     onClick={() => handleButtonClick(item)}
                                 >
                                     {item.buttonType === "primary" && (
                                         <>
                                             <LuCalendarPlus className="radar-btn-icon" />
-                                            <span>{isBooked ? "Booked ✓" : item.buttonText}</span>
+                                            <span>
+                                                {isBooked
+                                                    ? "Booked ✓"
+                                                    : loadingId === item.id
+                                                    ? "Booking..."
+                                                    : item.buttonText}
+                                            </span>
                                         </>
                                     )}
 
                                     {item.buttonType === "secondary" && (
                                         <>
                                             <LuLock className="radar-btn-icon" />
-                                            <span>{isBooked ? "Booked ✓" : item.buttonText}</span>
+                                            <span>
+                                                {isBooked
+                                                    ? "Booked ✓"
+                                                    : loadingId === item.id
+                                                    ? "Booking..."
+                                                    : item.buttonText}
+                                            </span>
                                         </>
                                     )}
 
@@ -187,7 +220,8 @@ export default function PriceRadar({
                             </div>
                         </div>
                     );
-                })}
+                })
+                )}
             </div>
         </section>
     );

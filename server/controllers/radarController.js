@@ -13,23 +13,30 @@ async function getRadarAlerts(req, res) {
     try {
         const query = `
             SELECT
-                id,
-                user_id,
-                product_id,
-                product_name,
-                store_name,
-                distance_km,
-                badge_text,
-                badge_type,
-                details_text,
-                stock_note,
-                price_drop_amount,
-                target_price,
-                image_url,
-                created_at
-            FROM radar
-            WHERE user_id = $1
-            ORDER BY created_at DESC;
+                r.id,
+                r.user_id,
+                r.product_id,
+                r.product_name,
+                r.store_name,
+                r.distance_km,
+                r.badge_text,
+                r.badge_type,
+                r.details_text,
+                r.stock_note,
+                r.price_drop_amount,
+                r.target_price,
+                r.image_url,
+                r.created_at,
+                s.id AS store_id,
+                si.id AS inventory_id,
+                si.stock_count
+            FROM radar r
+            LEFT JOIN stores s
+                ON LOWER(TRIM(s.name)) = LOWER(TRIM(r.store_name))
+            LEFT JOIN store_inventory si
+                ON si.store_id = s.id AND si.product_id = r.product_id
+            WHERE r.user_id = $1
+            ORDER BY r.created_at DESC;
         `;
 
         const { rows } = await pool.query(query, [userId]);
