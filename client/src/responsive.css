@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Shelvit Global Responsive Layer
+   Optimizes Customer & Partner UI across phones, tablets, and desktops
+   without changing existing desktop layouts.
+   ========================================================================== */
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Smooth horizontal scroll on tables & pill strips */
+.irt-table-scroll,
+.lpq-filters,
+.psb-pills,
+.isb-pills {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --------------------------------------------------------------------------
+   Tablets & Small Laptops (<= 1024px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .nearby-content-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .map-card-container,
+  .store-map-wrapper {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .leaflet-container {
+    min-height: 320px !important;
+    max-height: 380px !important;
+  }
+
+  .reg-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablets & Large Phones (<= 860px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .log-split-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .log-info-col {
+    border-left: none !important;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  [data-theme="dark"] .log-info-col {
+    border-top-color: #1e293b;
+  }
+
+  .log-form-col,
+  .log-info-col {
+    padding: 26px 20px !important;
+  }
+
+  .reservations-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Phones (<= 640px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  /* Prevent iOS Safari zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Navbars compact spacing */
+  .navbar-container,
+  .rnav-container {
+    padding: 0 12px !important;
+    height: 60px !important;
+    gap: 8px !important;
+  }
+
+  .nav-actions-container,
+  .rnav-actions-container {
+    gap: 6px !important;
+  }
+
+  .nav-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .nav-logo-title-container {
+    gap: 8px !important;
+  }
+
+  .navLogo {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .navbar-title-container {
+    font-size: 17.5px !important;
+  }
+
+  /* Keep notification & profile popups cleanly inside phone screen */
+  .nb-dropdown {
+    position: fixed !important;
+    top: 66px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .nav-profile-dropdown,
+  .rnav-store-dropdown {
+    position: fixed !important;
+    top: 66px !important;
+    left: 12px !important;
+    right: 12px !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  /* Customer dashboard & search sections */
+  .welcome-header-container,
+  .quick-search-section,
+  .stats-section,
+  .active-reservations-section,
+  .price-radar-section {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .reservation-product-row {
+    flex-direction: column !important;
+  }
+
+  .reservation-payment-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .payment-col-right {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .reservation-actions-row {
+    flex-wrap: wrap !important;
+  }
+
+  .reservation-actions-row .res-action-btn {
+    flex: 1 1 calc(50% - 6px) !important;
+    justify-content: center !important;
+  }
+
+  /* Single-line horizontal scroll for filter pills */
+  .lpq-filters,
+  .psb-pills,
+  .isb-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: none;
+  }
+
+  .lpq-filters::-webkit-scrollbar,
+  .psb-pills::-webkit-scrollbar,
+  .isb-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Modals fit cleanly with soft keyboard & dynamic viewport */
+  .apm-overlay,
+  .sim-overlay,
+  .qpm-overlay,
+  .qsm-overlay {
+    padding: 12px !important;
+    align-items: flex-end !important;
+  }
+
+  .apm-modal,
+  .sim-modal,
+  .qpm-modal,
+  .qsm-modal {
+    max-height: 92dvh !important;
+    border-radius: 18px 18px 14px 14px !important;
+    padding: 18px 16px !important;
+  }
+
+  .sim-filters-panel,
+  .sim-header,
+  .sim-body {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .sim-actions-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .sim-actions-left,
+  .sim-actions-right {
+    width: 100% !important;
+  }
+
+  .sim-actions-left > *,
+  .sim-actions-right > * {
+    flex: 1 !important;
+    justify-content: center !important;
+  }
+
+  /* Auth headers & footers */
+  .log-header-inner,
+  .reg-header-inner,
+  .log-footer-inner,
+  .reg-footer-inner {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .log-main,
+  .reg-main {
+    padding: 20px 14px !important;
+  }
+
+  .log-footer-inner,
+  .reg-footer-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  /* Partner dashboard containers */
+  .partner-dashboard-container {
+    padding: 16px 12px 28px !important;
+  }
+
+  .pbl-middle,
+  .pbl-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .pbl-actions {
+    width: 100% !important;
+    justify-content: stretch !important;
+  }
+
+  .pbl-actions .pbl-btn {
+    flex: 1 1 auto !important;
+  }
+
+  .cbs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Extra-small phones (<= 420px) */
+@media (max-width: 420px) {
+  .nav-auth-btns {
+    gap: 4px !important;
+  }
+
+  .nav-signin-btn,
+  .nav-register-btn {
+    padding: 6px 9px !important;
+    font-size: 12px !important;
+  }
+
+  .cbs-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .qsm-confirm-actions {
+    grid-template-columns: 1fr !important;
+  }
+}
