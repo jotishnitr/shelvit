@@ -138,7 +138,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
         } catch (error) {
             console.error("Error fetching partner dashboard data:", error);
             setErrorMsg(
-                "Could not connect to server. Make sure the backend is running."
+                "Server is temporarily unavailable. Please try again in a moment."
             );
         } finally {
             setLoading(false);

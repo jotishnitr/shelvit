@@ -93,7 +93,7 @@ export default function Register() {
             setAgreed(false);
         } catch (error) {
             console.error("Register error:", error);
-            setErrorMsg("Could not connect to server. Please make sure the backend is running.");
+            setErrorMsg("Server is temporarily unavailable. Please try again in a moment.");
         } finally {
             setLoading(false);
         }

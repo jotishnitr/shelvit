@@ -107,7 +107,7 @@ export default function AddStoreModal({ isOpen, onClose, onSuccess }) {
             }, 800);
         } catch (error) {
             console.error("Add store error:", error);
-            setErrorMsg("Could not connect to server.");
+            setErrorMsg("Server error. Please try again in a moment.");
         } finally {
             setSubmitting(false);
         }

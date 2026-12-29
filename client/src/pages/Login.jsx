@@ -61,7 +61,7 @@ export default function Login() {
             navigate("/dashboard");
         } catch (error) {
             console.error("Login error:", error);
-            setErrorMsg("Could not connect to server. Please make sure the backend is running.");
+            setErrorMsg("Server is temporarily unavailable. Please try again in a moment.");
         } finally {
             setLoading(false);
         }

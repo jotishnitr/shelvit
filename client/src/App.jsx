@@ -72,6 +72,11 @@ function App() {
     localStorage.setItem("shelvit-theme", theme);
   }, [theme]);
 
+  // Ping Render backend silently on app open so it wakes up immediately
+  useEffect(() => {
+    fetch("/api/wakeup").catch(() => {});
+  }, []);
+
   function toggleTheme() {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   }

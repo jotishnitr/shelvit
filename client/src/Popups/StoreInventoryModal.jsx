@@ -63,7 +63,7 @@ export default function StoreInventoryModal({ store, onClose }) {
                 setProducts(data.products || []);
             } catch (error) {
                 console.error("Error loading store inventory:", error);
-                setErrorMsg("Could not connect to server.");
+                setErrorMsg("Server error. Please try again in a moment.");
                 setProducts([]);
             } finally {
                 setLoading(false);
@@ -148,7 +148,7 @@ export default function StoreInventoryModal({ store, onClose }) {
             );
         } catch (error) {
             console.error("Error booking product:", error);
-            setErrorMsg("Could not connect to server to book item.");
+            setErrorMsg("Server error while booking this item. Please try again.");
         } finally {
             setBookingId(null);
         }

@@ -67,7 +67,7 @@ export default function PartnerLogin() {
         } catch (error) {
             console.error("Partner login error:", error);
             setErrorMsg(
-                "Could not connect to server. Please make sure the backend is running."
+                "Server is temporarily unavailable. Please try again in a moment."
             );
         } finally {
             setLoading(false);

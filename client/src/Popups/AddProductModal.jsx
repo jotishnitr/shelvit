@@ -167,7 +167,7 @@ export default function AddProductModal({
         } catch (error) {
             console.error("Add product error:", error);
             setErrorMsg(
-                "Could not connect to server. Please make sure the backend is running."
+                "Server is temporarily unavailable. Please try again in a moment."
             );
         } finally {
             setSubmitting(false);

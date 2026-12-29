@@ -46,7 +46,7 @@ export default function QrScannerModal({ isOpen, onClose, onCompleted }) {
             setManualCode(data.booking.bookingCode);
         } catch (err) {
             console.error("Error verifying QR code:", err);
-            setErrorMsg("Could not connect to server.");
+            setErrorMsg("Server error. Please try again in a moment.");
         } finally {
             setVerifying(false);
         }
@@ -81,7 +81,7 @@ export default function QrScannerModal({ isOpen, onClose, onCompleted }) {
             }, 1000);
         } catch (err) {
             console.error("Error completing booking:", err);
-            setErrorMsg("Could not connect to server.");
+            setErrorMsg("Server error. Please try again in a moment.");
         } finally {
             setCompleting(false);
         }
