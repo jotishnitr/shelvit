@@ -133,6 +133,10 @@ export default function PriceRadar({
                 ) : (
                 alerts.map((item) => {
                     const isBooked = bookedIds.includes(item.id);
+                    const isOutOfStock =
+                        item.stock_count !== null &&
+                        item.stock_count !== undefined &&
+                        Number(item.stock_count) <= 0;
 
                     return (
                         <div key={item.id} className="radar-item-row">
@@ -181,7 +185,7 @@ export default function PriceRadar({
                                     className={`radar-action-btn radar-btn-${item.buttonType} ${
                                         isBooked ? "is-booked" : ""
                                     }`}
-                                    disabled={isBooked || loadingId === item.id}
+                                    disabled={isBooked || isOutOfStock || loadingId === item.id}
                                     onClick={() => handleButtonClick(item)}
                                 >
                                     {item.buttonType === "primary" && (
@@ -190,6 +194,8 @@ export default function PriceRadar({
                                             <span>
                                                 {isBooked
                                                     ? "Booked ✓"
+                                                    : isOutOfStock
+                                                    ? "Out of Stock"
                                                     : loadingId === item.id
                                                     ? "Booking..."
                                                     : item.buttonText}
@@ -203,6 +209,8 @@ export default function PriceRadar({
                                             <span>
                                                 {isBooked
                                                     ? "Booked ✓"
+                                                    : isOutOfStock
+                                                    ? "Out of Stock"
                                                     : loadingId === item.id
                                                     ? "Booking..."
                                                     : item.buttonText}

@@ -21,7 +21,7 @@ async function getBookingSummary(req, res) {
                 )::int AS expiring_soon_count
             FROM bookings
             WHERE user_id = $1
-              AND status IN ('ready_for_pickup', 'confirmed');
+              AND status IN ('ready_for_pickup', 'confirmed', 'shelf_check');
         `;
 
         const { rows } = await pool.query(query, [userId]);
@@ -71,7 +71,7 @@ async function getUserBookings(req, res) {
             LEFT JOIN store_inventory si
                 ON si.store_id = b.store_id AND si.product_id = b.product_id
             WHERE b.user_id = $1
-              AND b.status IN ('ready_for_pickup', 'confirmed')
+              AND b.status IN ('ready_for_pickup', 'confirmed', 'shelf_check')
             ORDER BY b.expires_at ASC;
         `;
 

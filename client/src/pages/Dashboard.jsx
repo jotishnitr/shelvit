@@ -40,6 +40,7 @@ function formatINR(amount) {
 
 function mapBookingToCard(booking) {
     const isReady = booking.status === "ready_for_pickup";
+    const isShelfCheck = booking.status === "shelf_check";
     const actions = isReady
         ? [
               { label: "Show QR Pass", icon: "qr", variant: "primary" },
@@ -65,6 +66,8 @@ function mapBookingToCard(booking) {
         productUrl: booking.product_info_by_store || null,
         statusText: isReady
             ? "Ready for Pickup Now"
+            : isShelfCheck
+            ? "Waiting for Store · Shelf Check"
             : "Confirmed by Store · Stock Ready",
         statusType: isReady ? "ready" : "confirmed",
         expiryText: formatExpiry(
@@ -74,7 +77,7 @@ function mapBookingToCard(booking) {
         ),
         expiryType: isReady ? "warning" : "neutral",
         passCode: `BOOKING #${booking.booking_code}`,
-        pickupSpot: booking.pickup_spot || "Front Counter",
+        pickupSpot: booking.pickup_spot || (isShelfCheck ? "Checking Shelf" : "Front Counter"),
         pickupSpotStyle: isReady ? "pill" : "text",
         productName: booking.product_name,
         productEdition: booking.product_edition || "",
@@ -105,13 +108,24 @@ function mapRadarToCard(row) {
         ? "headphones"
         : "speaker";
 
+    const hasLiveStock =
+        row.stock_count !== null && row.stock_count !== undefined;
+    const liveStockCount = hasLiveStock ? Number(row.stock_count) : null;
+    const stockNote = hasLiveStock
+        ? liveStockCount <= 0
+            ? "Out of Stock"
+            : liveStockCount <= 2
+            ? `${liveStockCount} Left`
+            : `${liveStockCount} In Stock`
+        : row.stock_note || "";
+
     return {
         id: row.id,
         product_id: row.product_id,
         store_id: row.store_id,
         store_name: row.store_name || "",
         inventory_id: row.inventory_id,
-        stock_count: row.stock_count,
+        stock_count: liveStockCount,
         badgeText: row.badge_text || "Alert",
         badgeType: row.badge_type || "warning",
         metaText: row.store_name
@@ -119,7 +133,7 @@ function mapRadarToCard(row) {
             : "",
         productName: row.product_name,
         detailsText: row.details_text || "",
-        stockNote: row.stock_note || "",
+        stockNote,
         buttonText:
             row.badge_type === "warning"
                 ? "Book Now (₹250 advance)"
