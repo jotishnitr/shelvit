@@ -1,0 +1,33 @@
+/* ==========================================================================
+   NearByStores 2-Column Layout (Store List + Sticky Radar Map)
+   ========================================================================== */
+
+.nearby-content-grid {
+  width: calc(100% - 48px);
+  max-width: 1216px;
+  margin: 18px auto 48px auto;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+/* Override inner StoresResults outer margins when placed in the split grid */
+.nearby-content-grid .sr-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .nearby-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .nearby-content-grid {
+    width: calc(100% - 32px);
+  }
+}

@@ -1,0 +1,221 @@
+.qpm-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.qpm-modal {
+  width: 100%;
+  max-width: 390px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.qpm-header {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qpm-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.qpm-subtitle {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.qpm-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: transparent;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.qpm-close-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Always white background for reliable scanning in dark mode */
+.qpm-qr-box {
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px dashed #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qpm-code-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: #f0fdfa;
+  border: 1px solid #99f6e4;
+}
+
+.qpm-code {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #065f46;
+}
+
+.qpm-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background-color: #ffffff;
+  color: #0d766e;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.qpm-details {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+}
+
+.qpm-prod-name {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.qpm-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.qpm-pay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.qpm-pay-row strong {
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.qpm-done-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background-color: #005d52;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.qpm-done-btn:hover {
+  background-color: #004d44;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] .qpm-modal {
+  background-color: #111827;
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .qpm-title,
+[data-theme="dark"] .qpm-prod-name,
+[data-theme="dark"] .qpm-pay-row strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .qpm-subtitle,
+[data-theme="dark"] .qpm-detail-row,
+[data-theme="dark"] .qpm-pay-row {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .qpm-close-btn {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .qpm-code-row {
+  background-color: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+[data-theme="dark"] .qpm-code {
+  color: #5eead4;
+}
+
+[data-theme="dark"] .qpm-copy-btn {
+  background-color: #1e293b;
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .qpm-details {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .qpm-pay-row {
+  border-top-color: #1e293b;
+}
+
+[data-theme="dark"] .qpm-done-btn {
+  background-color: #0d9488;
+}

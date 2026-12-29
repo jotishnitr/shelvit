@@ -1,0 +1,364 @@
+/* ==========================================================================
+   StoreMap Styles
+   Matches Stitch Nearby Stores Radar card & Zelmora theme
+   ========================================================================== */
+
+.store-map-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+  position: sticky;
+  top: 86px;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+
+/* Header */
+.store-map-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.store-map-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.store-map-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.store-map-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #0d766e;
+  flex-shrink: 0;
+}
+
+.store-map-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.25px;
+}
+
+.store-map-coords {
+  margin: 0;
+  font-size: 10.5px;
+  color: #64748b;
+  letter-spacing: 0.25px;
+  font-weight: 500;
+}
+
+.store-map-radius-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.map-radius-btn {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.map-radius-btn:hover {
+  color: #0f172a;
+}
+
+.map-radius-btn.active {
+  background-color: #ffffff;
+  color: #0d766e;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.store-map-error {
+  margin: 0;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+/* Map Canvas */
+.store-map-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.store-map-leaflet {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Recenter Live Location Button */
+.map-recenter-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0d766e;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.map-recenter-btn:hover {
+  background-color: #e6f7f5;
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   Styled Shop Location Pointers (Pin Bubble + Down Arrow Tip)
+   -------------------------------------------------------------------------- */
+.store-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.store-pin-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.15s ease;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.22));
+}
+
+.store-pin-marker:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.store-pin-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 2px solid #0d766e;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.store-pin-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #0d766e;
+}
+
+.store-pin-tip {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #0d766e;
+  margin-top: -1px;
+}
+
+/* Selected Store Pin */
+.store-pin-marker.selected {
+  transform: translateY(-3px) scale(1.09);
+  filter: drop-shadow(0 5px 10px rgba(0, 93, 82, 0.38));
+}
+
+.store-pin-marker.selected .store-pin-bubble {
+  background-color: #005d52;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.store-pin-marker.selected .store-pin-icon {
+  color: #5eead4;
+}
+
+.store-pin-marker.selected .store-pin-tip {
+  border-top-color: #005d52;
+}
+
+/* --------------------------------------------------------------------------
+   Styled Live User Location Beacon Pointer (Pulsing Blue Dot + "You" Badge)
+   -------------------------------------------------------------------------- */
+.user-live-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.user-live-beacon {
+  position: relative;
+  width: 60px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-live-pulse {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(37, 99, 235, 0.28);
+  animation: livePulse 2s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.user-live-dot {
+  position: relative;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.5);
+}
+
+.user-live-label {
+  position: absolute;
+  bottom: -2px;
+  z-index: 3;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+
+/* Floating Preview Card */
+.store-map-preview {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 500;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+
+.store-map-preview-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.preview-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #0d766e;
+  flex-shrink: 0;
+}
+
+.preview-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-meta {
+  margin: 2px 0 0 13px;
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-view-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: #005d52;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.preview-view-btn:hover {
+  background-color: #004d44;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .store-map-card {
+    position: static;
+  }
+
+  .store-map-canvas-wrap {
+    height: 340px;
+  }
+}

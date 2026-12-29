@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Partner Dashboard - 2-Column Main Grid & Local Demand Radar
+   Matches Stitch reference design & Zelmora light/dark themes
+   ========================================================================== */
+
+.partner-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.partner-main-grid > .lpq-container {
+  margin-top: 0;
+}
+
+/* Card Container */
+.ldr-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+}
+
+/* Header */
+.ldr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ldr-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ldr-header-icon {
+  font-size: 19px;
+  color: #0d766e;
+  flex-shrink: 0;
+}
+
+.ldr-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+.ldr-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background-color: #dff7f2;
+  border: 1px solid #b8ebe4;
+  color: #065f46;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ldr-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Insight List */
+.ldr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ldr-item {
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ldr-item:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.ldr-item-price {
+  background-color: #f0fdfa;
+  border-color: #ccfbf1;
+}
+
+.ldr-item-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ldr-item-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: #e2e8f0;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ldr-item-price .ldr-item-icon {
+  background-color: #ccfbf1;
+  color: #0d766e;
+}
+
+.ldr-item-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.ldr-item-text strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.ldr-accent-val {
+  color: #0d766e;
+  font-weight: 700;
+}
+
+.ldr-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 0;
+  margin-left: 38px;
+  border: none;
+  background: transparent;
+  color: #0d766e;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, gap 0.15s ease;
+}
+
+.ldr-action-link:hover {
+  color: #065f46;
+  gap: 8px;
+}
+
+.ldr-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .partner-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] .ldr-card {
+  background-color: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .ldr-header-icon {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .ldr-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .ldr-live-pill {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .ldr-item {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .ldr-item:hover {
+  border-color: #334155;
+}
+
+[data-theme="dark"] .ldr-item-price {
+  background-color: rgba(13, 148, 136, 0.1);
+  border-color: rgba(45, 212, 191, 0.24);
+}
+
+[data-theme="dark"] .ldr-item-icon {
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .ldr-item-price .ldr-item-icon {
+  background-color: rgba(20, 184, 166, 0.18);
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .ldr-item-text {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .ldr-item-text strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .ldr-accent-val,
+[data-theme="dark"] .ldr-action-link {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .ldr-action-link:hover {
+  color: #5eead4;
+}
+
+[data-theme="dark"] .ldr-empty {
+  color: #94a3b8;
+}

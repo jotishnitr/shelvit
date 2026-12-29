@@ -1,0 +1,258 @@
+.inv-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.inv-main-grid .isb-card {
+  margin-top: 0;
+}
+
+.lss-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.lss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lss-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lss-header-icon {
+  font-size: 17px;
+  color: #0d766e;
+  flex-shrink: 0;
+}
+
+.lss-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lss-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.lss-label {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lss-value {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.lss-status {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 9999px;
+}
+
+.lss-status.on {
+  background-color: #dff7f2;
+  color: #065f46;
+}
+
+.lss-status.off {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+.lss-btn-secondary {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #0d766e;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lss-btn-secondary:hover {
+  background-color: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.lss-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lss-input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-family: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.lss-input:focus {
+  border-color: #0d766e;
+  box-shadow: 0 0 0 3px rgba(13, 118, 110, 0.12);
+}
+
+.lss-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.lss-toggle-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #005d52;
+  cursor: pointer;
+}
+
+.lss-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lss-btn-cancel,
+.lss-btn-save {
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lss-btn-cancel {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.lss-btn-save {
+  background-color: #005d52;
+  border: 1px solid #005d52;
+  color: #ffffff;
+}
+
+.lss-btn-save:hover {
+  background-color: #004d44;
+}
+
+.lss-msg {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lss-msg.success {
+  color: #059669;
+}
+
+.lss-msg.error {
+  color: #dc2626;
+}
+
+@media (max-width: 1120px) {
+  .inv-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] .lss-card {
+  background-color: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .lss-title,
+[data-theme="dark"] .lss-value {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .lss-header-icon {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .lss-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .lss-status.on {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .lss-status.off {
+  background-color: #1e293b;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .lss-btn-secondary {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .lss-btn-secondary:hover {
+  background-color: #334155;
+}
+
+[data-theme="dark"] .lss-input {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .lss-btn-cancel {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .lss-btn-save {
+  background-color: #0d9488;
+  border-color: #0d9488;
+}

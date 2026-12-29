@@ -1,0 +1,15 @@
+.plog-success-banner {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .plog-success-banner {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}

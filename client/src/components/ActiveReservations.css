@@ -1,0 +1,440 @@
+/* ==========================================================================
+   ActiveReservations Styles
+   ========================================================================== */
+
+.active-reservations-section {
+  width: calc(100% - 48px);
+  max-width: 1216px;
+  margin: 28px auto 36px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+
+/* --------------------------------------------------------------------------
+   Section Header
+   -------------------------------------------------------------------------- */
+.reservations-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.reservations-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #0d766e;
+  box-shadow: 0 0 0 3px rgba(13, 118, 110, 0.16);
+  flex-shrink: 0;
+}
+
+.reservations-header-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+
+.reservations-header-hint {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   2-Column Grid
+   -------------------------------------------------------------------------- */
+.reservations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Reservation Card
+   -------------------------------------------------------------------------- */
+.reservation-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+  box-sizing: border-box;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.reservation-card:hover {
+  box-shadow: 0 6px 16px 0 rgba(15, 23, 42, 0.05);
+  border-color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   Top Status & Expiry Badges
+   -------------------------------------------------------------------------- */
+.reservation-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.res-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4.5px 11px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.res-status-ready {
+  background-color: #e6f7f5;
+  border: 1px solid #c7ece6;
+  color: #0d766e;
+}
+
+.res-status-confirmed {
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #1d4ed8;
+}
+
+.res-status-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.res-expiry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4.5px 11px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.res-expiry-warning {
+  background-color: #fff7ed;
+  border: 1px solid #ffedd5;
+  color: #c2410c;
+}
+
+.res-expiry-neutral {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-weight: 500;
+}
+
+.res-expiry-icon {
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Product Thumbnail & Store Info
+   -------------------------------------------------------------------------- */
+.reservation-product-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.reservation-thumb-box {
+  width: 82px;
+  height: 82px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #eef2f6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reservation-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reservation-thumb-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 28px;
+  color: #64748b;
+}
+
+.reservation-info-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reservation-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reservation-pass-code {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.3px;
+}
+
+.pickup-spot-pill {
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2.5px 9px;
+  border-radius: 6px;
+}
+
+.pickup-spot-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.reservation-product-title {
+  margin: 2px 0 0 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.25px;
+  line-height: 1.3;
+}
+
+.reservation-product-edition {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.reservation-store-block {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reservation-store-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.store-inline-icon {
+  font-size: 14px;
+  color: #0d766e;
+  flex-shrink: 0;
+}
+
+.store-name-bold {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.store-distance-text {
+  color: #64748b;
+  font-size: 12.5px;
+}
+
+.reservation-store-address {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   Payment / Advance Summary Box
+   -------------------------------------------------------------------------- */
+.reservation-payment-box {
+  background-color: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-col-left,
+.payment-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.payment-col-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.payment-label {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.payment-advance-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0d766e;
+}
+
+.payment-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.payment-price-main {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.payment-price-mrp {
+  font-size: 12px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.payment-price-note {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Action Buttons Row
+   -------------------------------------------------------------------------- */
+.reservation-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.res-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+
+.res-action-btn:active {
+  transform: scale(0.985);
+}
+
+.res-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.res-btn-primary {
+  background-color: #005d52;
+  border: 1px solid #005d52;
+  color: #ffffff;
+}
+
+.res-btn-primary:hover {
+  background-color: #004d44;
+  border-color: #004d44;
+}
+
+.res-btn-secondary {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.res-btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .reservations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .active-reservations-section {
+    width: calc(100% - 32px);
+    margin: 24px auto 32px auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .reservation-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-col-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

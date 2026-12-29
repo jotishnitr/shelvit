@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Partner Dashboard - Low-Stock & Inventory Sync Alerts
+   Matches Stitch reference design & Zelmora light/dark themes
+   ========================================================================== */
+
+.partner-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lsa-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+}
+
+.lsa-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.lsa-header-icon {
+  font-size: 18px;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.lsa-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+.lsa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Warning / Out-of-Stock Box */
+.lsa-alert-box {
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid #fde68a;
+  background-color: #fffbeb;
+}
+
+.lsa-alert-box.critical {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+.lsa-alert-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lsa-alert-icon {
+  font-size: 16px;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.lsa-alert-box.critical .lsa-alert-icon {
+  color: #dc2626;
+}
+
+.lsa-alert-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.lsa-alert-text strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.lsa-alert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-left: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #b45309;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: gap 0.15s ease;
+}
+
+.lsa-alert-box.critical .lsa-alert-link {
+  color: #b91c1c;
+}
+
+.lsa-alert-link:hover {
+  gap: 8px;
+}
+
+/* Healthy Summary Box */
+.lsa-health-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.lsa-health-icon {
+  font-size: 17px;
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.lsa-health-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #065f46;
+}
+
+.lsa-health-text strong {
+  font-weight: 700;
+}
+
+.lsa-health-sub {
+  color: #047857;
+}
+
+.lsa-empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] .lsa-card {
+  background-color: #111827;
+  border-color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .lsa-header-icon {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .lsa-title,
+[data-theme="dark"] .lsa-alert-text strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .lsa-alert-text {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .lsa-alert-box {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+[data-theme="dark"] .lsa-alert-box.critical {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+[data-theme="dark"] .lsa-alert-icon,
+[data-theme="dark"] .lsa-alert-link {
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .lsa-alert-box.critical .lsa-alert-icon,
+[data-theme="dark"] .lsa-alert-box.critical .lsa-alert-link {
+  color: #f87171;
+}
+
+[data-theme="dark"] .lsa-health-box {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+[data-theme="dark"] .lsa-health-icon,
+[data-theme="dark"] .lsa-health-text {
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .lsa-health-sub {
+  color: #a7f3d0;
+}
+
+[data-theme="dark"] .lsa-empty {
+  color: #94a3b8;
+}

@@ -1,0 +1,590 @@
+/* ==========================================================================
+   SearchProductResults Styles
+   Matches Stitch reference design & aligns with SearchProductsBar
+   ========================================================================== */
+
+.spr-wrapper {
+  width: calc(100% - 48px);
+  max-width: 1216px;
+  margin: 18px auto 48px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+
+/* --------------------------------------------------------------------------
+   Controls Row: Filter Chips + Sort Dropdown
+   -------------------------------------------------------------------------- */
+.spr-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spr-chips-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spr-chip {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.spr-chip:hover:not(.spr-chip-static) {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.spr-chip-static {
+  cursor: default;
+  font-weight: 500;
+  color: #475569;
+  background-color: #ffffff;
+}
+
+.spr-chip-active {
+  background-color: #005d52;
+  border-color: #005d52;
+  color: #ffffff;
+}
+
+.spr-chip-active:hover {
+  background-color: #004d44;
+  border-color: #004d44;
+}
+
+.spr-chip-teal {
+  background-color: #e6f7f5;
+  border-color: #99e2d8;
+  color: #0d766e;
+}
+
+.spr-sort-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spr-sort-label {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.spr-sort-select {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.spr-sort-select:focus {
+  border-color: #0d766e;
+}
+
+/* --------------------------------------------------------------------------
+   Product Group Wrapper (Distinct Summary + Store Grid per Product)
+   -------------------------------------------------------------------------- */
+.spr-product-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Product Summary Card
+   -------------------------------------------------------------------------- */
+.spr-summary-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+}
+
+.spr-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.spr-summary-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #eef2f6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.spr-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spr-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #64748b;
+}
+
+.spr-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.spr-summary-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spr-summary-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.35px;
+  line-height: 1.25;
+}
+
+.spr-model-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.spr-summary-specs {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.spr-summary-price-range {
+  margin: 2px 0 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0d766e;
+}
+
+.spr-alert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.spr-alert-btn:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.spr-alert-btn.is-set {
+  background-color: #e6f7f5;
+  border-color: #99e2d8;
+  color: #0d766e;
+}
+
+.spr-alert-icon {
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   2-Column Store Offer Cards Grid
+   -------------------------------------------------------------------------- */
+.spr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+
+.spr-store-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.spr-store-card:hover {
+  box-shadow: 0 6px 16px 0 rgba(15, 23, 42, 0.05);
+  border-color: #cbd5e1;
+}
+
+.spr-store-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.spr-store-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.spr-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.spr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.spr-badge-verified {
+  background-color: #e6f7f5;
+  border: 1px solid #c7ece6;
+  color: #0d766e;
+}
+
+.spr-badge-lowest {
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #2563eb;
+}
+
+.spr-badge-icon {
+  font-size: 12px;
+}
+
+.spr-store-name {
+  margin: 2px 0 0 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.25px;
+  line-height: 1.3;
+}
+
+.spr-store-meta {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.spr-meta-pin {
+  font-size: 13px;
+  color: #0d766e;
+  flex-shrink: 0;
+}
+
+.spr-item-subname {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Price Block */
+.spr-price-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.spr-price-main {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.spr-price-status {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-good {
+  color: #0d766e;
+}
+
+.status-warn {
+  color: #c2410c;
+}
+
+/* Stock Row */
+.spr-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+}
+
+.spr-stock-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.stock-ok {
+  background-color: #e6f7f5;
+  border: 1px solid #c7ece6;
+  color: #0d766e;
+}
+
+.stock-low {
+  background-color: #fff7ed;
+  border: 1px solid #ffedd5;
+  color: #c2410c;
+}
+
+.stock-out {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.spr-sync-text {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Footer Row */
+.spr-store-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spr-advance-text {
+  font-size: 12.5px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.spr-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spr-btn-directions {
+  padding: 8px 14px;
+  border-radius: 9px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.spr-btn-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.spr-btn-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.spr-btn-bag:hover {
+  background-color: #e6f7f5;
+  border-color: #99e2d8;
+  color: #0d766e;
+}
+
+.spr-btn-bag.in-bag {
+  background-color: #e6f7f5;
+  border-color: #0d766e;
+  color: #0d766e;
+}
+
+.spr-btn-directions:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.spr-btn-book {
+  padding: 8px 16px;
+  border-radius: 9px;
+  background-color: #005d52;
+  border: 1px solid #005d52;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.spr-btn-book:hover:not(:disabled) {
+  background-color: #004d44;
+  border-color: #004d44;
+}
+
+.spr-btn-book.is-booked {
+  background-color: #e6f7f5;
+  border-color: #99e2d8;
+  color: #0d766e;
+}
+
+.spr-btn-book:disabled {
+  background-color: #cbd5e1;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Loading & Empty States */
+.spr-state-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.spr-empty-title {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.spr-empty-text {
+  margin: 0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .spr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .spr-wrapper {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 560px) {
+  .spr-store-top {
+    flex-direction: column;
+  }
+
+  .spr-price-block {
+    text-align: left;
+  }
+
+  .spr-actions-group {
+    width: 100%;
+  }
+
+  .spr-btn-directions,
+  .spr-btn-book {
+    flex: 1;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,170 @@
+/* ==========================================================================
+   WelcomeHeader Styles
+   Matches exact layout, colors, typography and alignment from the mockup
+   ========================================================================== */
+
+.welcomeHeader-container {
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 28px 24px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+
+/* --------------------------------------------------------------------------
+   Top Geolocation & Store Sync Status
+   -------------------------------------------------------------------------- */
+.geolocation-tag-sync-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.geolocation-tag-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #e8f7f5;
+  border: 1px solid #bcece4;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  user-select: none;
+  line-height: 1;
+}
+
+/* Perfect solid circular dot that replaces text character offset */
+.geolocation-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #0d766e;
+  font-size: 0;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.geolocation-text {
+  color: #0d766e;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.sync-container {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   User Greeting Title
+   -------------------------------------------------------------------------- */
+.user-greeting-container {
+  font-size: 34px;
+  font-weight: 800;
+  color: #091e2b;
+  letter-spacing: -0.9px;
+  line-height: 1.15;
+  margin: 6px 0 2px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Market Focus Subtitle & Guarantee Row
+   -------------------------------------------------------------------------- */
+.market-focus-banner-guarantee-container,
+.market-focus-banner-guarntee-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.market-focus-banner {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+}
+
+.market-focus-banner strong,
+.location-bold {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Right-side Guarantee Badge */
+.guarantee-banner-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #0d766e;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.guarantee-icon,
+.gurantee-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: #0d766e;
+}
+
+.guarantee-icon svg,
+.gurantee-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
+}
+
+.guarantee-text,
+.gurantee-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0d766e;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .welcomeHeader-container {
+    padding: 20px 16px 0 16px;
+    gap: 12px;
+  }
+
+  .user-greeting-container {
+    font-size: 28px;
+  }
+
+  .market-focus-banner-guarantee-container,
+  .market-focus-banner-guarntee-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .user-greeting-container {
+    font-size: 24px;
+  }
+
+  .market-focus-banner {
+    font-size: 13px;
+  }
+}

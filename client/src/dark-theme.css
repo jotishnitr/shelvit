@@ -1,0 +1,701 @@
+/* ==========================================================================
+   Zelmora Dark Mode Theme ([data-theme="dark"])
+   Deep-slate surfaces paired with accessible Zelmora teal accents
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg-page: #0b1220;
+  --text-dark: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary-teal: #2dd4bf;
+
+  --nav-bg: #0f172a;
+  --nav-border: #1e293b;
+  --nav-text-dark: #f1f5f9;
+  --nav-text-muted: #94a3b8;
+  --nav-text-nav: #cbd5e1;
+  --nav-teal: #2dd4bf;
+  --nav-teal-hover: #5eead4;
+  --nav-pill-bg: #162238;
+  --nav-pill-border: #24324d;
+  --nav-pill-text: #e2e8f0;
+}
+
+[data-theme="dark"] body {
+  background-color: #0b1220;
+  color: #f1f5f9;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .navbar-header {
+  background-color: #0f172a;
+  border-bottom-color: #1e293b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .navbar-title-container {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .navbar-subtitle-container {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-link-btn {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-link-btn:hover {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .nav-link.active .nav-link-btn,
+[data-theme="dark"] .nav-link.active .nav-link-icon {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .nav-link.active::after {
+  background-color: #2dd4bf;
+}
+
+[data-theme="dark"] .nav-location-pill {
+  background-color: #162238;
+  border-color: #24324d;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .nav-location-icon {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .nav-chevron-icon {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-icon-btn {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-profile-name {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .nav-mobile-toggle {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .nav-profile-btn:hover,
+[data-theme="dark"] .nav-icon-btn:hover {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .nav-location-pill:hover {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .nav-notification-badge {
+  border-color: #0f172a;
+}
+
+[data-theme="dark"] .nav-links-container.open {
+  background-color: #0f172a;
+  border-bottom-color: #1e293b;
+}
+
+[data-theme="dark"] .nav-link.active .nav-link-btn {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .nav-profile-dropdown {
+  background-color: #111a2e;
+  border-color: #24324d;
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .nav-dropdown-header {
+  border-bottom-color: #1e293b;
+}
+
+[data-theme="dark"] .nav-dropdown-name {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .nav-dropdown-email {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-dropdown-details {
+  border-bottom-color: #1e293b;
+}
+
+[data-theme="dark"] .nav-dropdown-detail-row {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-avatar-icon {
+  background-color: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .nav-detail-icon {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .nav-dropdown-address {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-dropdown-logout {
+  color: #f87171;
+}
+
+[data-theme="dark"] .nav-dropdown-logout:hover {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+[data-theme="dark"] .nav-signin-btn {
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .nav-signin-btn:hover {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   WelcomeHeader
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .geolocation-tag-container {
+  background-color: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.32);
+}
+
+[data-theme="dark"] .geolocation-dot {
+  background-color: #2dd4bf;
+}
+
+[data-theme="dark"] .geolocation-text,
+[data-theme="dark"] .guarantee-icon,
+[data-theme="dark"] .gurantee-icon,
+[data-theme="dark"] .guarantee-text,
+[data-theme="dark"] .gurantee-text {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .sync-container,
+[data-theme="dark"] .market-focus-banner {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .user-greeting-container,
+[data-theme="dark"] .market-focus-banner strong,
+[data-theme="dark"] .location-bold {
+  color: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   Shared White Cards (Dashboard, Search Products, Nearby Stores, Modals)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .quick-search-container,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .reservation-card,
+[data-theme="dark"] .price-radar-container,
+[data-theme="dark"] .sp-search-card,
+[data-theme="dark"] .spr-summary-card,
+[data-theme="dark"] .spr-store-card,
+[data-theme="dark"] .spr-state-card,
+[data-theme="dark"] .ssb-card,
+[data-theme="dark"] .sr-store-card,
+[data-theme="dark"] .sr-state-card,
+[data-theme="dark"] .store-map-card,
+[data-theme="dark"] .store-map-preview,
+[data-theme="dark"] .radius-modal,
+[data-theme="dark"] .pf-modal,
+[data-theme="dark"] .reg-header,
+[data-theme="dark"] .reg-form-card,
+[data-theme="dark"] .reg-footer,
+[data-theme="dark"] .log-header,
+[data-theme="dark"] .log-split-card,
+[data-theme="dark"] .log-footer {
+  background-color: #111a2e;
+  border-color: #24324d;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .stat-card:hover,
+[data-theme="dark"] .reservation-card:hover,
+[data-theme="dark"] .spr-store-card:hover,
+[data-theme="dark"] .sr-store-card:hover {
+  border-color: #334155;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs, Selects, Inner Surfaces & Dividers
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .search-bar-container,
+[data-theme="dark"] .sp-search-input-box,
+[data-theme="dark"] .sp-price-number-input,
+[data-theme="dark"] .sp-sort-select,
+[data-theme="dark"] .spr-sort-select,
+[data-theme="dark"] .ssb-input-box,
+[data-theme="dark"] .ssb-sort-select,
+[data-theme="dark"] .radius-input-box,
+[data-theme="dark"] .pf-select,
+[data-theme="dark"] .reg-input,
+[data-theme="dark"] .reg-select,
+[data-theme="dark"] .log-input {
+  background-color: #0b1220;
+  border-color: #24324d;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .sp-search-input,
+[data-theme="dark"] .ssb-input,
+[data-theme="dark"] .radius-input {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .search-input::placeholder,
+[data-theme="dark"] .sp-search-input::placeholder,
+[data-theme="dark"] .ssb-input::placeholder,
+[data-theme="dark"] .radius-input::placeholder,
+[data-theme="dark"] .reg-input::placeholder,
+[data-theme="dark"] .log-input::placeholder {
+  color: #64748b;
+}
+
+[data-theme="dark"] .reservation-payment-box,
+[data-theme="dark"] .sr-inventory-strip,
+[data-theme="dark"] .pf-checkbox-row,
+[data-theme="dark"] .reservation-thumb-box,
+[data-theme="dark"] .radar-thumb-box,
+[data-theme="dark"] .spr-summary-thumb {
+  background-color: #162238;
+  border-color: #24324d;
+}
+
+[data-theme="dark"] .reg-info-card,
+[data-theme="dark"] .log-info-col {
+  background-color: #0f172a;
+  border-color: #24324d;
+}
+
+[data-theme="dark"] .radar-header-container,
+[data-theme="dark"] .radar-item-row,
+[data-theme="dark"] .sp-target-price-row,
+[data-theme="dark"] .spr-stock-row,
+[data-theme="dark"] .ssb-extra-filters,
+[data-theme="dark"] .ssb-tabs-row,
+[data-theme="dark"] .radius-header,
+[data-theme="dark"] .pf-header,
+[data-theme="dark"] .log-status-bar,
+[data-theme="dark"] .reg-header,
+[data-theme="dark"] .reg-footer,
+[data-theme="dark"] .log-header,
+[data-theme="dark"] .log-footer {
+  border-color: #1e293b;
+}
+
+/* --------------------------------------------------------------------------
+   Headings & Body Text
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .stat-value,
+[data-theme="dark"] .reservations-header-title,
+[data-theme="dark"] .reservation-product-title,
+[data-theme="dark"] .payment-price-main,
+[data-theme="dark"] .radar-header-title,
+[data-theme="dark"] .radar-product-name,
+[data-theme="dark"] .spr-summary-title,
+[data-theme="dark"] .spr-store-name,
+[data-theme="dark"] .spr-price-main,
+[data-theme="dark"] .spr-empty-title,
+[data-theme="dark"] .sr-store-name,
+[data-theme="dark"] .store-map-title,
+[data-theme="dark"] .preview-name,
+[data-theme="dark"] .sr-rating,
+[data-theme="dark"] .sr-empty-title,
+[data-theme="dark"] .radius-title,
+[data-theme="dark"] .pf-title,
+[data-theme="dark"] .reg-brand-name,
+[data-theme="dark"] .reg-title,
+[data-theme="dark"] .reg-info-title,
+[data-theme="dark"] .reg-benefit-title,
+[data-theme="dark"] .log-brand-name,
+[data-theme="dark"] .log-title,
+[data-theme="dark"] .log-info-title,
+[data-theme="dark"] .log-feature-title,
+[data-theme="dark"] .filter-text strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .stat-subtitle,
+[data-theme="dark"] .store-name-bold,
+[data-theme="dark"] .sp-target-label,
+[data-theme="dark"] .ssb-check-item,
+[data-theme="dark"] .pf-label,
+[data-theme="dark"] .radius-label,
+[data-theme="dark"] .reg-label,
+[data-theme="dark"] .log-label,
+[data-theme="dark"] .sr-inventory-strip,
+[data-theme="dark"] .sr-meta-row,
+[data-theme="dark"] .radar-stock-note {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .stat-footnote,
+[data-theme="dark"] .reservations-header-hint,
+[data-theme="dark"] .reservation-product-edition,
+[data-theme="dark"] .reservation-store-address,
+[data-theme="dark"] .store-distance-text,
+[data-theme="dark"] .payment-label,
+[data-theme="dark"] .radar-tagline,
+[data-theme="dark"] .radar-meta-text,
+[data-theme="dark"] .radar-product-details,
+[data-theme="dark"] .spr-summary-specs,
+[data-theme="dark"] .spr-store-meta,
+[data-theme="dark"] .spr-sync-text,
+[data-theme="dark"] .spr-advance-text,
+[data-theme="dark"] .spr-sort-label,
+[data-theme="dark"] .spr-empty-text,
+[data-theme="dark"] .ssb-sync-note,
+[data-theme="dark"] .ssb-qf-label,
+[data-theme="dark"] .ssb-sort-label,
+[data-theme="dark"] .sr-phone-text,
+[data-theme="dark"] .sr-empty-text,
+[data-theme="dark"] .store-map-coords,
+[data-theme="dark"] .preview-meta,
+[data-theme="dark"] .radius-subtitle,
+[data-theme="dark"] .pf-subtitle,
+[data-theme="dark"] .reg-subtitle,
+[data-theme="dark"] .reg-benefit-text,
+[data-theme="dark"] .reg-signin-prompt,
+[data-theme="dark"] .reg-terms-row,
+[data-theme="dark"] .reg-footer-inner,
+[data-theme="dark"] .log-subtitle,
+[data-theme="dark"] .log-feature-text,
+[data-theme="dark"] .log-signup-prompt,
+[data-theme="dark"] .log-remember-label,
+[data-theme="dark"] .log-bottom-prompt,
+[data-theme="dark"] .log-footer-inner {
+  color: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   Teal Accents, Icon Boxes & Badges
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .stat-icon-box,
+[data-theme="dark"] .radius-header-icon,
+[data-theme="dark"] .pf-header-icon,
+[data-theme="dark"] .reg-benefit-icon,
+[data-theme="dark"] .log-feature-icon {
+  background-color: rgba(20, 184, 166, 0.14);
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .stat-icon,
+[data-theme="dark"] .stat-subtitle.text-teal,
+[data-theme="dark"] .payment-advance-value,
+[data-theme="dark"] .store-inline-icon,
+[data-theme="dark"] .radar-icon,
+[data-theme="dark"] .manage-watchlist-btn,
+[data-theme="dark"] .spr-summary-price-range,
+[data-theme="dark"] .status-good,
+[data-theme="dark"] .sr-hours,
+[data-theme="dark"] .sr-perk-icon,
+[data-theme="dark"] .ssb-tab-btn.active,
+[data-theme="dark"] .map-radius-btn.active,
+[data-theme="dark"] .reg-signin-link,
+[data-theme="dark"] .reg-terms-link,
+[data-theme="dark"] .log-signup-link,
+[data-theme="dark"] .log-forgot-link,
+[data-theme="dark"] .log-status-uptime,
+[data-theme="dark"] .sp-slider-current,
+[data-theme="dark"] .sp-tag-icon,
+[data-theme="dark"] .sp-meta-pin,
+[data-theme="dark"] .spr-meta-pin {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .res-status-ready,
+[data-theme="dark"] .radar-badge-teal,
+[data-theme="dark"] .sp-match-pill,
+[data-theme="dark"] .spr-badge-verified,
+[data-theme="dark"] .stock-ok,
+[data-theme="dark"] .ssb-live-pill,
+[data-theme="dark"] .sr-verified-badge,
+[data-theme="dark"] .detect-location-btn,
+[data-theme="dark"] .city-chip.selected,
+[data-theme="dark"] .reg-alert-success {
+  background-color: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.3);
+  color: #5eead4;
+}
+
+[data-theme="dark"] .badge-warning,
+[data-theme="dark"] .res-expiry-warning,
+[data-theme="dark"] .radar-badge-warning,
+[data-theme="dark"] .stock-low,
+[data-theme="dark"] .reg-alert-error,
+[data-theme="dark"] .log-error-banner {
+  background-color: rgba(249, 115, 22, 0.14);
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #fdba74;
+}
+
+[data-theme="dark"] .badge-info,
+[data-theme="dark"] .res-status-confirmed,
+[data-theme="dark"] .spr-badge-lowest {
+  background-color: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .badge-accent,
+[data-theme="dark"] .pickup-spot-pill {
+  background-color: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .badge-neutral,
+[data-theme="dark"] .res-expiry-neutral,
+[data-theme="dark"] .radar-badge-neutral,
+[data-theme="dark"] .spr-model-badge,
+[data-theme="dark"] .ssb-guarantee-pill,
+[data-theme="dark"] .sr-perk-badge,
+[data-theme="dark"] .reg-network-pill,
+[data-theme="dark"] .log-guarantee-pill {
+  background-color: #162238;
+  border-color: #24324d;
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   Secondary Buttons & Chips
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .filter-container,
+[data-theme="dark"] .filter-container.active,
+[data-theme="dark"] .res-btn-secondary,
+[data-theme="dark"] .radar-btn-secondary,
+[data-theme="dark"] .radar-btn-outline-arrow,
+[data-theme="dark"] .sp-filter-btn,
+[data-theme="dark"] .spr-chip,
+[data-theme="dark"] .spr-alert-btn,
+[data-theme="dark"] .spr-btn-directions,
+[data-theme="dark"] .ssb-filter-btn,
+[data-theme="dark"] .ssb-radius-select-box,
+[data-theme="dark"] .ssb-qf-chip,
+[data-theme="dark"] .sr-btn-directions,
+[data-theme="dark"] .city-chip,
+[data-theme="dark"] .distance-chip,
+[data-theme="dark"] .radius-cancel-btn,
+[data-theme="dark"] .pf-distance-chip,
+[data-theme="dark"] .pf-clear-btn,
+[data-theme="dark"] .reg-type-btn {
+  background-color: #162238;
+  border-color: #24324d;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .ssb-radius-select {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .ssb-radius-select option,
+[data-theme="dark"] .ssb-sort-select option,
+[data-theme="dark"] .spr-sort-select option,
+[data-theme="dark"] .pf-select option,
+[data-theme="dark"] .reg-select option {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .filter-text {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .filter-icon,
+[data-theme="dark"] .search-bar-icon {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .filter-container.active:hover {
+  background-color: rgba(20, 184, 166, 0.16);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+[data-theme="dark"] .filter-container:hover,
+[data-theme="dark"] .res-btn-secondary:hover,
+[data-theme="dark"] .radar-btn-secondary:hover,
+[data-theme="dark"] .radar-btn-outline-arrow:hover,
+[data-theme="dark"] .sp-filter-btn:hover,
+[data-theme="dark"] .spr-chip:hover:not(.spr-chip-static),
+[data-theme="dark"] .spr-alert-btn:hover,
+[data-theme="dark"] .spr-btn-directions:hover,
+[data-theme="dark"] .ssb-qf-chip:hover,
+[data-theme="dark"] .sr-btn-directions:hover,
+[data-theme="dark"] .city-chip:hover,
+[data-theme="dark"] .distance-chip:hover,
+[data-theme="dark"] .radius-cancel-btn:hover,
+[data-theme="dark"] .pf-distance-chip:hover,
+[data-theme="dark"] .pf-clear-btn:hover,
+[data-theme="dark"] .reg-type-btn:hover {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .reg-page,
+[data-theme="dark"] .log-page {
+  background-color: #0b1220;
+}
+
+[data-theme="dark"] .reg-type-btn.active,
+[data-theme="dark"] .distance-chip.selected,
+[data-theme="dark"] .pf-distance-chip.selected,
+[data-theme="dark"] .ssb-qf-chip.selected,
+[data-theme="dark"] .spr-chip-active {
+  background-color: #0d766e;
+  border-color: #0d766e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .store-map-radius-btns {
+  background-color: #162238;
+  border-color: #24324d;
+}
+
+[data-theme="dark"] .map-radius-btn {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .map-radius-btn.active {
+  background-color: #0f172a;
+}
+
+[data-theme="dark"] .store-map-canvas-wrap {
+  border-color: #24324d;
+}
+
+[data-theme="dark"] .ssb-locate-btn {
+  background-color: #162238;
+  border-color: #24324d;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .ssb-locate-btn:hover:not(:disabled),
+[data-theme="dark"] .ssb-locate-btn.is-active {
+  background-color: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.45);
+  color: #5eead4;
+}
+
+[data-theme="dark"] .ssb-locate-icon,
+[data-theme="dark"] .ssb-location-status.is-success {
+  color: #2dd4bf;
+}
+
+/* Saved Bag Modal & Buttons */
+[data-theme="dark"] .nav-bag-badge {
+  border-color: #0f172a;
+}
+
+[data-theme="dark"] .bag-modal {
+  background-color: #111a2e;
+  border-color: #24324d;
+}
+
+[data-theme="dark"] .bag-header,
+[data-theme="dark"] .bag-tabs,
+[data-theme="dark"] .bag-footer {
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .bag-footer {
+  background-color: #0f172a;
+}
+
+[data-theme="dark"] .bag-header-icon {
+  background-color: rgba(20, 184, 166, 0.14);
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .bag-title,
+[data-theme="dark"] .bag-item-name,
+[data-theme="dark"] .bag-empty-title,
+[data-theme="dark"] .bag-total-value {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .bag-subtitle,
+[data-theme="dark"] .bag-item-store,
+[data-theme="dark"] .bag-empty-text,
+[data-theme="dark"] .bag-total-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .bag-tab,
+[data-theme="dark"] .bag-item-card,
+[data-theme="dark"] .bag-thumb,
+[data-theme="dark"] .bag-dir-btn,
+[data-theme="dark"] .bag-remove-btn,
+[data-theme="dark"] .sr-save-btn,
+[data-theme="dark"] .spr-btn-bag {
+  background-color: #162238;
+  border-color: #24324d;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .bag-tab.active {
+  background-color: #0d766e;
+  border-color: #0d766e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bag-item-price {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .sr-save-btn.is-saved,
+[data-theme="dark"] .sr-save-btn:hover {
+  background-color: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: #fda4af;
+}
+
+[data-theme="dark"] .sr-save-btn.is-saved .sr-heart-icon {
+  fill: #fb7185;
+}
+
+[data-theme="dark"] .spr-btn-bag:hover,
+[data-theme="dark"] .spr-btn-bag.in-bag {
+  background-color: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.45);
+  color: #5eead4;
+}
+
+/* Search Autocomplete Dropdown */
+[data-theme="dark"] .sp-dropdown {
+  background-color: #111a2e;
+  border-color: #24324d;
+  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .sp-dropdown-item {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .sp-dropdown-item:hover {
+  background-color: #1e293b;
+}
+
+[data-theme="dark"] .sp-dd-meta {
+  color: #2dd4bf;
+}
