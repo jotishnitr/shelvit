@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Html5QrcodeScanner } from "html5-qrcode";
 import { LuX, LuQrCode, LuCircleCheck, LuStore, LuUser } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh } from "../utils/refreshBus";
 import "./QrScannerModal.css";
 
 function formatINR(amount) {
@@ -73,6 +74,7 @@ export default function QrScannerModal({ isOpen, onClose, onCompleted }) {
                 data.message ||
                     `Booking #${verifiedBooking.bookingCode} marked as done!`
             );
+            emitDataRefresh();
             if (onCompleted) {
                 onCompleted(data.booking);
             }

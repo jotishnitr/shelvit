@@ -12,6 +12,7 @@ import {
     LuCheck,
 } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh } from "../utils/refreshBus";
 import "./StoreInventoryModal.css";
 
 function formatINR(amount) {
@@ -146,6 +147,7 @@ export default function StoreInventoryModal({ store, onClose }) {
                     ? prev
                     : [...prev, item.inventory_id]
             );
+            emitDataRefresh();
         } catch (error) {
             console.error("Error booking product:", error);
             setErrorMsg("Server error while booking this item. Please try again.");

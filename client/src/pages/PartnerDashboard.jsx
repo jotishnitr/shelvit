@@ -8,6 +8,7 @@ import LowStockAlerts from "../components/LowStockAlerts";
 import QrScannerModal from "../Popups/QrScannerModal";
 import { usePartnerStore } from "../context/PartnerStoreContext";
 import { apiFetch } from "../utils/apiFetch";
+import { onDataRefresh } from "../utils/refreshBus";
 
 function formatINR(amount, showDecimals = false) {
     return `₹${Number(amount || 0).toLocaleString("en-IN", {
@@ -47,6 +48,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
     const [loading, setLoading] = useState(true);
     const [errorMsg, setErrorMsg] = useState("");
     const [isScannerOpen, setIsScannerOpen] = useState(false);
+    const [refreshKey, setRefreshKey] = useState(0);
 
     async function fetchDashboardData() {
         setLoading(true);
@@ -146,9 +148,13 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
     }
 
     useEffect(() => {
+        return onDataRefresh(() => setRefreshKey((k) => k + 1));
+    }, []);
+
+    useEffect(() => {
         if (storesLoading) return;
         fetchDashboardData();
-    }, [activeStoreId, storesLoading]);
+    }, [activeStoreId, storesLoading, refreshKey]);
 
     return (
         <div>

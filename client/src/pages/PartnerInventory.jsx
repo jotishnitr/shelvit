@@ -8,6 +8,7 @@ import LowStockSettingsCard from "../components/LowStockSettingsCard";
 import AddProductModal from "../Popups/AddProductModal";
 import { usePartnerStore } from "../context/PartnerStoreContext";
 import { apiFetch } from "../utils/apiFetch";
+import { onDataRefresh } from "../utils/refreshBus";
 
 export default function PartnerInventory({ theme, onToggleTheme }) {
     const [searchParams] = useSearchParams();
@@ -31,6 +32,7 @@ export default function PartnerInventory({ theme, onToggleTheme }) {
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [modalMode, setModalMode] = useState("add");
+    const [refreshKey, setRefreshKey] = useState(0);
 
     const qs = activeStoreId ? `?storeId=${activeStoreId}` : "";
 
@@ -102,9 +104,13 @@ export default function PartnerInventory({ theme, onToggleTheme }) {
     }
 
     useEffect(() => {
+        return onDataRefresh(() => setRefreshKey((k) => k + 1));
+    }, []);
+
+    useEffect(() => {
         if (storesLoading) return;
         refreshAll();
-    }, [activeStoreId, storesLoading]);
+    }, [activeStoreId, storesLoading, refreshKey]);
 
     function handleSettingsSaved(newThreshold, newEnabled) {
         setLowStockThreshold(newThreshold);

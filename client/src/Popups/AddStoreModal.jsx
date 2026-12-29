@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LuX, LuStore, LuMapPin } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh } from "../utils/refreshBus";
 import "./AddProductModal.css";
 
 const STORE_CATEGORIES = [
@@ -98,6 +99,7 @@ export default function AddStoreModal({ isOpen, onClose, onSuccess }) {
 
             setSuccessMsg(data.message || "Store added successfully!");
             setForm(INITIAL_FORM);
+            emitDataRefresh();
             if (onSuccess) {
                 onSuccess(data.store);
             }

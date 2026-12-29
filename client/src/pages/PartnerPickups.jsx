@@ -7,6 +7,7 @@ import CounterBayStatus from "../components/CounterBayStatus";
 import QrScannerModal from "../Popups/QrScannerModal";
 import { usePartnerStore } from "../context/PartnerStoreContext";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh, onDataRefresh } from "../utils/refreshBus";
 
 function formatINR(amount, showDecimals = false) {
     return `₹${Number(amount || 0).toLocaleString("en-IN", {
@@ -26,6 +27,7 @@ export default function PartnerPickups({ theme, onToggleTheme }) {
     const [searchQuery, setSearchQuery] = useState("");
     const [activeFilter, setActiveFilter] = useState("active");
     const [isScannerOpen, setIsScannerOpen] = useState(false);
+    const [refreshKey, setRefreshKey] = useState(0);
 
     const qs = activeStoreId ? `?storeId=${activeStoreId}` : "";
 
@@ -73,10 +75,14 @@ export default function PartnerPickups({ theme, onToggleTheme }) {
     }
 
     useEffect(() => {
+        return onDataRefresh(() => setRefreshKey((k) => k + 1));
+    }, []);
+
+    useEffect(() => {
         if (storesLoading) return;
         loadPickupStats();
         loadBookings();
-    }, [activeStoreId, storesLoading]);
+    }, [activeStoreId, storesLoading, refreshKey]);
 
     // Find the first free Counter Bay (#01 to #06) based on live bookings
     function findNextFreeBay() {
@@ -113,8 +119,7 @@ export default function PartnerPickups({ theme, onToggleTheme }) {
                     }
                 );
                 if (!response.ok) return;
-                loadPickupStats();
-                loadBookings();
+                emitDataRefresh();
                 return;
             }
 
@@ -124,8 +129,7 @@ export default function PartnerPickups({ theme, onToggleTheme }) {
                     { method: "PATCH" }
                 );
                 if (!response.ok) return;
-                loadPickupStats();
-                loadBookings();
+                emitDataRefresh();
                 return;
             }
 
@@ -140,8 +144,7 @@ export default function PartnerPickups({ theme, onToggleTheme }) {
                     { method: "PATCH" }
                 );
                 if (!response.ok) return;
-                loadPickupStats();
-                loadBookings();
+                emitDataRefresh();
             }
         } catch (error) {
             console.error(`Error handling ${action} action:`, error);

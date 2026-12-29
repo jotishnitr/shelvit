@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { LuX, LuPackagePlus, LuLink, LuImage } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh } from "../utils/refreshBus";
 import "./AddProductModal.css";
 
 const CATEGORY_OPTIONS = [
@@ -157,6 +158,7 @@ export default function AddProductModal({
             }
 
             setSuccessMsg(data.message || "Product saved successfully!");
+            emitDataRefresh();
             if (onSuccess) {
                 onSuccess(data);
             }

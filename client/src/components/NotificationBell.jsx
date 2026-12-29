@@ -9,6 +9,7 @@ import {
 } from "react-icons/lu";
 import { useAuth } from "../context/AuthContext";
 import { apiFetch } from "../utils/apiFetch";
+import { onDataRefresh } from "../utils/refreshBus";
 import "./NotificationBell.css";
 
 function formatRelativeTime(timestamp) {
@@ -39,6 +40,7 @@ export default function NotificationBell() {
     const [notifications, setNotifications] = useState([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [loading, setLoading] = useState(false);
+    const [refreshKey, setRefreshKey] = useState(0);
     const wrapperRef = useRef(null);
 
     async function fetchNotifications() {
@@ -62,8 +64,12 @@ export default function NotificationBell() {
     }
 
     useEffect(() => {
+        return onDataRefresh(() => setRefreshKey((k) => k + 1));
+    }, []);
+
+    useEffect(() => {
         fetchNotifications();
-    }, [isSignedIn, user?.id]);
+    }, [isSignedIn, user?.id, refreshKey]);
 
     useEffect(() => {
         function handleClickOutside(e) {
