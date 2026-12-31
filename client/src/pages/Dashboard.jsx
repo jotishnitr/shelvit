@@ -60,6 +60,12 @@ function mapBookingToCard(booking) {
         });
     }
 
+    actions.push({
+        label: "Cancel",
+        icon: "delete",
+        variant: "danger",
+    });
+
     return {
         id: booking.booking_code || booking.id,
         bookingId: booking.id,
@@ -162,6 +168,7 @@ function Dashboard({ onQuickSearch }) {
     const [radarAlerts, setRadarAlerts] = useState([]);
     const [savedStores, setSavedStores] = useState([]);
     const [qrBooking, setQrBooking] = useState(null);
+    const [deletingBookingId, setDeletingBookingId] = useState(null);
     const [refreshKey, setRefreshKey] = useState(0);
 
     const { user: savedUser, isSignedIn } = useAuth();
@@ -268,6 +275,39 @@ function Dashboard({ onQuickSearch }) {
             return;
         }
 
+        if (action.icon === "delete") {
+            const confirmed = window.confirm(
+                `Cancel booking ${item.passCode} for ${item.productName}?`
+            );
+            if (!confirmed) return;
+
+            setDeletingBookingId(item.bookingId);
+            try {
+                const response = await apiFetch(
+                    `/api/bookings/${item.bookingId}`,
+                    { method: "DELETE" }
+                );
+                if (!response.ok) {
+                    let errMessage = "Could not cancel booking.";
+                    try {
+                        const errData = await response.json();
+                        errMessage = errData.error || errData.message || errMessage;
+                    } catch {
+                        // ignore non-JSON error body
+                    }
+                    alert(errMessage);
+                    return;
+                }
+                emitDataRefresh();
+            } catch (error) {
+                console.error("Error cancelling booking:", error);
+                alert("Server is temporarily unavailable. Please try again in a moment.");
+            } finally {
+                setDeletingBookingId(null);
+            }
+            return;
+        }
+
         if (action.icon === "qr" || action.icon === "ticket") {
             setQrBooking(item);
         }
@@ -342,6 +382,7 @@ function Dashboard({ onQuickSearch }) {
             <ActiveReservations
                 reservations={activeReservations}
                 onActionClick={handleBookingAction}
+                deletingId={deletingBookingId}
             />
             <PriceRadar
                 watchlistCount={filteredRadarAlerts.length}

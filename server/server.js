@@ -3,6 +3,7 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const pool = require("./config/db");
 const bookingsRoutes = require("./routes/bookingsRoutes");
+const deleteBookingRoutes = require("./routes/deleteBookingRoutes");
 const getSearchedProductsRoutes = require("./routes/getSearchedProducts");
 const storesRoutes = require("./routes/storesRoutes");
 const userLocationRoutes = require("./routes/userLocationRoutes");
@@ -50,6 +51,7 @@ app.use(express.urlencoded({ extended: true }));
 // API Routes
 
 app.use("/api/bookings", bookingsRoutes);
+app.use("/api/bookings", deleteBookingRoutes);
 app.use("/api/create-booking", createBookingsRoutes);
 app.use("/api/stores", storesRoutes);
 app.use("/api/users", userLocationRoutes);

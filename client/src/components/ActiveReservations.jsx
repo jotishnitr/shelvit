@@ -12,6 +12,7 @@ import {
     LuHeadphones,
     LuCamera,
     LuExternalLink,
+    LuTrash2,
 } from "react-icons/lu";
 
 const ActionIcon = ({ type }) => {
@@ -28,6 +29,9 @@ const ActionIcon = ({ type }) => {
             return <LuMessageSquare />;
         case "external":
             return <LuExternalLink />;
+        case "delete":
+        case "cancel":
+            return <LuTrash2 />;
         default:
             return null;
     }
@@ -36,6 +40,7 @@ const ActionIcon = ({ type }) => {
 export default function ActiveReservations({
     reservations = [],
     onActionClick,
+    deletingId = null,
 }) {
     return (
         <section
@@ -179,21 +184,32 @@ export default function ActiveReservations({
 
                         {/* Action Buttons */}
                         <div className="reservation-actions-row">
-                            {item.actions.map((action) => (
-                                <button
-                                    key={action.label}
-                                    type="button"
-                                    className={`res-action-btn res-btn-${action.variant}`}
-                                    onClick={() =>
-                                        onActionClick && onActionClick(item, action)
-                                    }
-                                >
-                                    <span className="res-btn-icon">
-                                        <ActionIcon type={action.icon} />
-                                    </span>
-                                    <span>{action.label}</span>
-                                </button>
-                            ))}
+                            {item.actions.map((action) => {
+                                const isDeletingThis =
+                                    action.icon === "delete" &&
+                                    deletingId === item.bookingId;
+
+                                return (
+                                    <button
+                                        key={action.label}
+                                        type="button"
+                                        className={`res-action-btn res-btn-${action.variant}`}
+                                        disabled={isDeletingThis}
+                                        onClick={() =>
+                                            onActionClick && onActionClick(item, action)
+                                        }
+                                    >
+                                        <span className="res-btn-icon">
+                                            <ActionIcon type={action.icon} />
+                                        </span>
+                                        <span>
+                                            {isDeletingThis
+                                                ? "Cancelling..."
+                                                : action.label}
+                                        </span>
+                                    </button>
+                                );
+                            })}
                         </div>
                     </article>
                 ))}

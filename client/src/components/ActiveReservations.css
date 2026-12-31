@@ -411,6 +411,38 @@
   color: #0f172a;
 }
 
+.res-btn-danger {
+  background-color: transparent;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.res-btn-danger:hover:not(:disabled) {
+  background-color: #fef2f2;
+  border-color: #f87171;
+  color: #b91c1c;
+}
+
+.res-action-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+html.dark .res-btn-danger,
+[data-theme="dark"] .res-btn-danger {
+  background-color: transparent;
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #f87171;
+}
+
+html.dark .res-btn-danger:hover:not(:disabled),
+[data-theme="dark"] .res-btn-danger:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fca5a5;
+}
+
 /* --------------------------------------------------------------------------
    Responsive Design
    -------------------------------------------------------------------------- */
