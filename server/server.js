@@ -22,6 +22,7 @@ const pickupStatsRoutes = require("./routes/pickupStatsRoutes");
 const partnerBookingsRoutes = require("./routes/partnerBookingsRoutes");
 const notificationsRoutes = require("./routes/notificationsRoutes");
 const { wakeupServer, startKeepAlive } = require("./controllers/wakeupController");
+const { startExpireBookingsJob } = require("./utils/expireBookingJob");
 dotenv.config();
 
 const app = express();
@@ -88,4 +89,5 @@ app.get("/api/wakeup", wakeupServer);
 app.listen(PORT, () => {
     console.log(`🚀 Server is running on http://localhost:${PORT}`);
     startKeepAlive();
+    startExpireBookingsJob();
 });
