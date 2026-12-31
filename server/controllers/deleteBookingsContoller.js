@@ -48,7 +48,7 @@ const deleteBooking = async (req, res) => {
         await client.query(
             `UPDATE bookings
              SET status = 'cancelled',
-                 counter_bay = NULL
+                 pickup_spot = 'Front Counter'
              WHERE id = $1 AND user_id = $2`,
             [bookingId, userId]
         );
