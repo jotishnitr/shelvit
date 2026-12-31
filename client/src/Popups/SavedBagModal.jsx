@@ -10,14 +10,20 @@ import {
     LuPackage,
 } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
+import { emitDataRefresh } from "../utils/refreshBus";
 
 function formatINR(amount) {
     if (amount == null || Number.isNaN(Number(amount))) return "₹0";
     return "₹" + Number(amount).toLocaleString("en-IN");
 }
 
-export default function SavedBagModal({ isOpen, onClose, userId }) {
-    const [activeTab, setActiveTab] = useState("bag");
+export default function SavedBagModal({
+    isOpen,
+    onClose,
+    userId,
+    initialTab = "bag",
+}) {
+    const [activeTab, setActiveTab] = useState(initialTab);
     const [bagItems, setBagItems] = useState([]);
     const [savedStores, setSavedStores] = useState([]);
     const [loadingStores, setLoadingStores] = useState(false);
@@ -52,6 +58,7 @@ export default function SavedBagModal({ isOpen, onClose, userId }) {
 
     useEffect(() => {
         if (!isOpen) return;
+        setActiveTab(initialTab);
         loadBag();
         loadSavedStores();
 
@@ -60,7 +67,7 @@ export default function SavedBagModal({ isOpen, onClose, userId }) {
         }
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [isOpen, userId]);
+    }, [isOpen, userId, initialTab]);
 
     if (!isOpen) return null;
 
@@ -88,6 +95,7 @@ export default function SavedBagModal({ isOpen, onClose, userId }) {
                     prev.filter((s) => Number(s.store_id) !== Number(storeId))
                 );
                 window.dispatchEvent(new Event("shelvit-stores-updated"));
+                emitDataRefresh();
             }
         } catch (err) {
             console.error("Error removing saved store:", err);

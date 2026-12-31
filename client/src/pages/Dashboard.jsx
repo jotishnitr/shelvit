@@ -8,6 +8,7 @@ import ActiveReservations from "../components/ActiveReservations";
 import PriceRadar from "../components/PriceRadar";
 import PastBookings from "../components/PastBookings";
 import QrPassModal from "../Popups/QrPassModal";
+import SavedBagModal from "../Popups/SavedBagModal";
 import { apiFetch } from "../utils/apiFetch";
 import { emitDataRefresh, onDataRefresh } from "../utils/refreshBus";
 
@@ -170,6 +171,7 @@ function Dashboard({ onQuickSearch }) {
     const [radarAlerts, setRadarAlerts] = useState([]);
     const [savedStores, setSavedStores] = useState([]);
     const [qrBooking, setQrBooking] = useState(null);
+    const [isSavedStoresOpen, setIsSavedStoresOpen] = useState(false);
     const [deletingBookingId, setDeletingBookingId] = useState(null);
     const [rebookingId, setRebookingId] = useState(null);
     const [refreshKey, setRefreshKey] = useState(0);
@@ -447,7 +449,10 @@ function Dashboard({ onQuickSearch }) {
             <PriceRadar
                 watchlistCount={filteredRadarAlerts.length}
                 alerts={filteredRadarAlerts}
-                onManageWatchlist={() => requireAuth()}
+                onManageWatchlist={() => {
+                    if (!requireAuth()) return;
+                    setIsSavedStoresOpen(true);
+                }}
                 onItemAction={handleRadarBook}
             />
             <PastBookings
@@ -459,6 +464,12 @@ function Dashboard({ onQuickSearch }) {
             <QrPassModal
                 booking={qrBooking}
                 onClose={() => setQrBooking(null)}
+            />
+            <SavedBagModal
+                isOpen={isSavedStoresOpen}
+                onClose={() => setIsSavedStoresOpen(false)}
+                userId={userId}
+                initialTab="stores"
             />
         </div>
     );
