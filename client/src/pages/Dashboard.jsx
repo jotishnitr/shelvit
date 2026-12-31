@@ -6,6 +6,7 @@ import QuickSearch from "../components/QuickSearch";
 import StatsOverview from "../components/StatsOverview";
 import ActiveReservations from "../components/ActiveReservations";
 import PriceRadar from "../components/PriceRadar";
+import PastBookings from "../components/PastBookings";
 import QrPassModal from "../Popups/QrPassModal";
 import { apiFetch } from "../utils/apiFetch";
 import { emitDataRefresh, onDataRefresh } from "../utils/refreshBus";
@@ -165,10 +166,12 @@ function Dashboard({ onQuickSearch }) {
         expiring_soon_count: 0,
     });
     const [activeReservations, setActiveReservations] = useState([]);
+    const [pastBookings, setPastBookings] = useState([]);
     const [radarAlerts, setRadarAlerts] = useState([]);
     const [savedStores, setSavedStores] = useState([]);
     const [qrBooking, setQrBooking] = useState(null);
     const [deletingBookingId, setDeletingBookingId] = useState(null);
+    const [rebookingId, setRebookingId] = useState(null);
     const [refreshKey, setRefreshKey] = useState(0);
 
     const { user: savedUser, isSignedIn } = useAuth();
@@ -189,12 +192,13 @@ function Dashboard({ onQuickSearch }) {
     async function loadDashboardData() {
         if (!isSignedIn || !userId) return;
         try {
-            const [summaryRes, bookingsRes, radarRes, storesRes] =
+            const [summaryRes, bookingsRes, pastRes, radarRes, storesRes] =
                 await Promise.all([
                     apiFetch(`/api/bookings/summary/${userId}`),
                     apiFetch(
                         `/api/bookings/getUserBookings/${userId}`
                     ),
+                    apiFetch(`/api/bookings/past/${userId}`),
                     apiFetch(`/api/radar/${userId}`),
                     apiFetch(`/api/saved-stores/${userId}`),
                 ]);
@@ -205,6 +209,9 @@ function Dashboard({ onQuickSearch }) {
             if (bookingsRes.ok) {
                 const bookingsData = await bookingsRes.json();
                 setActiveReservations(bookingsData.map(mapBookingToCard));
+            }
+            if (pastRes.ok) {
+                setPastBookings(await pastRes.json());
             }
             if (radarRes.ok) {
                 const radarData = await radarRes.json();
@@ -352,6 +359,59 @@ function Dashboard({ onQuickSearch }) {
         }
     }
 
+    function handleViewPastDetails(booking) {
+        if (!requireAuth()) return;
+        const isCompleted =
+            ["completed", "done"].includes((booking.status || "").toLowerCase());
+        setQrBooking({
+            id: booking.booking_code || booking.id,
+            bookingId: booking.id,
+            passCode: `BOOKING #${booking.booking_code}`,
+            productName: booking.product_name,
+            productEdition: booking.product_edition || "",
+            storeName: booking.store_name,
+            storeAddress: booking.store_address || "",
+            pickupSpot: isCompleted ? "Completed" : "Cancelled",
+            advanceValue: `₹${Number(booking.advance_paid || 0).toFixed(2)}`,
+            balancePrice: formatINR(booking.balance_due),
+        });
+    }
+
+    async function handleRebookPastBooking(booking) {
+        if (!requireAuth()) return;
+        if (!booking.inventory_id && !(booking.store_id && booking.product_id)) {
+            navigate(
+                `/search-products?q=${encodeURIComponent(booking.product_name || "")}`
+            );
+            return;
+        }
+
+        setRebookingId(booking.id);
+        try {
+            const response = await apiFetch("/api/create-booking", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    inventory_id: booking.inventory_id || undefined,
+                    store_id: booking.store_id || undefined,
+                    product_id: booking.product_id || undefined,
+                }),
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                alert(data.error || "Could not re-book this item.");
+                return;
+            }
+            alert(`Re-booked! Pass ID: ${data.booking.booking_code}`);
+            emitDataRefresh();
+        } catch (error) {
+            console.error("Error re-booking item:", error);
+            alert("Server is temporarily unavailable. Please try again in a moment.");
+        } finally {
+            setRebookingId(null);
+        }
+    }
+
     const savedStoreIds = new Set(savedStores.map((s) => Number(s.store_id)));
     const savedStoreNames = new Set(
         savedStores.map((s) => (s.name || "").trim().toLowerCase()).filter(Boolean)
@@ -389,6 +449,12 @@ function Dashboard({ onQuickSearch }) {
                 alerts={filteredRadarAlerts}
                 onManageWatchlist={() => requireAuth()}
                 onItemAction={handleRadarBook}
+            />
+            <PastBookings
+                bookings={pastBookings}
+                onViewDetails={handleViewPastDetails}
+                onRebook={handleRebookPastBooking}
+                rebookingId={rebookingId}
             />
             <QrPassModal
                 booking={qrBooking}

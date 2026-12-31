@@ -192,9 +192,60 @@ async function createBooking(req, res) {
     }
 }
 
+/**
+ * Get past bookings (completed / done / cancelled) for a user ordered by newest first.
+ * GET /api/bookings/past/:userId
+ */
+async function getPastBookings(req, res) {
+    const userId = Number(req.user?.id || req.params.userId);
+    if (!Number.isInteger(userId) || userId <= 0) {
+        return res.status(400).json({ error: "Valid userId is required" });
+    }
+
+    try {
+        const query = `
+            SELECT
+                b.id,
+                b.booking_code,
+                b.user_id,
+                b.product_id,
+                b.product_name,
+                b.product_edition,
+                b.product_image,
+                b.store_id,
+                b.store_name,
+                b.store_distance,
+                b.store_address,
+                b.pickup_spot,
+                b.advance_paid,
+                b.balance_due,
+                b.mrp,
+                b.status,
+                b.expires_at,
+                b.created_at,
+                si.id AS inventory_id,
+                si.stock_count,
+                si.product_info_by_store
+            FROM bookings b
+            LEFT JOIN store_inventory si
+                ON si.store_id = b.store_id AND si.product_id = b.product_id
+            WHERE b.user_id = $1
+              AND LOWER(b.status) IN ('completed', 'done', 'cancelled')
+            ORDER BY b.created_at DESC;
+        `;
+
+        const { rows } = await pool.query(query, [userId]);
+        return res.status(200).json(rows);
+    } catch (error) {
+        console.error("Error in getPastBookings:", error);
+        return res.status(500).json({ error: "Failed to fetch past bookings" });
+    }
+}
+
 module.exports = {
     getBookingSummary,
     getUserBookings,
+    getPastBookings,
     extendBooking,
     createBooking,
 };

@@ -1,0 +1,369 @@
+/* ==========================================================================
+   PastBookings Styles
+   ========================================================================== */
+
+.past-bookings-section {
+  width: calc(100% - 48px);
+  max-width: 1216px;
+  margin: 0 auto 40px auto;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+
+.past-bookings-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  box-sizing: border-box;
+}
+
+/* Header */
+.past-bookings-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.past-bookings-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.past-bookings-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.past-bookings-icon {
+  font-size: 20px;
+  color: #0d766e;
+  flex-shrink: 0;
+}
+
+.past-bookings-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.35px;
+  line-height: 1.25;
+}
+
+.past-bookings-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.past-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0d766e;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.past-view-all-btn:hover {
+  color: #005d52;
+  text-decoration: underline;
+}
+
+.past-view-all-arrow {
+  font-size: 14px;
+}
+
+/* Rows */
+.past-bookings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.past-bookings-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  border-top: 1px solid #eef2f6;
+}
+
+.past-bookings-empty p {
+  margin: 0;
+}
+
+.past-booking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #eef2f6;
+}
+
+.past-booking-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.past-thumb-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.past-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.past-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #0d766e;
+  font-size: 20px;
+}
+
+.past-booking-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.past-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.past-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.past-status-completed {
+  color: #059669;
+}
+
+.past-status-cancelled {
+  color: #dc2626;
+}
+
+.past-status-icon {
+  font-size: 13px;
+}
+
+.past-meta-dot,
+.past-meta-store {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.past-product-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  letter-spacing: -0.15px;
+}
+
+.past-product-details {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.past-product-details strong {
+  color: #334155;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.past-booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.past-btn-details {
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.past-btn-details:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.past-btn-rebook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  border: 1px solid #005d52;
+  background-color: #005d52;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.past-btn-rebook:hover:not(:disabled) {
+  background-color: #004d44;
+  border-color: #004d44;
+}
+
+.past-btn-rebook:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.past-rebook-icon {
+  font-size: 14px;
+}
+
+/* Dark Theme */
+html.dark .past-bookings-card,
+[data-theme="dark"] .past-bookings-card {
+  background-color: #111827;
+  border-color: #1f2937;
+}
+
+html.dark .past-bookings-title,
+[data-theme="dark"] .past-bookings-title,
+html.dark .past-product-name,
+[data-theme="dark"] .past-product-name {
+  color: #f8fafc;
+}
+
+html.dark .past-bookings-subtitle,
+[data-theme="dark"] .past-bookings-subtitle,
+html.dark .past-meta-dot,
+[data-theme="dark"] .past-meta-dot,
+html.dark .past-meta-store,
+[data-theme="dark"] .past-meta-store,
+html.dark .past-product-details,
+[data-theme="dark"] .past-product-details,
+html.dark .past-bookings-empty,
+[data-theme="dark"] .past-bookings-empty {
+  color: #94a3b8;
+}
+
+html.dark .past-product-details strong,
+[data-theme="dark"] .past-product-details strong {
+  color: #e2e8f0;
+}
+
+html.dark .past-booking-row,
+[data-theme="dark"] .past-booking-row,
+html.dark .past-bookings-empty,
+[data-theme="dark"] .past-bookings-empty {
+  border-top-color: #1f2937;
+}
+
+html.dark .past-thumb-box,
+[data-theme="dark"] .past-thumb-box {
+  background-color: #0f172a;
+  border-color: #1f2937;
+}
+
+html.dark .past-btn-details,
+[data-theme="dark"] .past-btn-details {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.dark .past-btn-details:hover,
+[data-theme="dark"] .past-btn-details:hover {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+html.dark .past-status-completed,
+[data-theme="dark"] .past-status-completed {
+  color: #34d399;
+}
+
+html.dark .past-status-cancelled,
+[data-theme="dark"] .past-status-cancelled {
+  color: #f87171;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .past-bookings-section {
+    width: calc(100% - 32px);
+    margin: 0 auto 32px auto;
+  }
+
+  .past-bookings-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .past-booking-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .past-booking-actions {
+    width: 100%;
+  }
+
+  .past-btn-details,
+  .past-btn-rebook {
+    flex: 1;
+    justify-content: center;
+  }
+}
