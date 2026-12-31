@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { usePartnerStore } from "../context/PartnerStoreContext";
 import NotificationBell from "./NotificationBell";
 import AddStoreModal from "../Popups/AddStoreModal";
+import EditProfileModal from "../Popups/EditProfileModal";
 import "./Navbar.css";
 import "./RetailerNavbar.css";
 import {
@@ -18,6 +19,7 @@ import {
     LuMapPin,
     LuShieldCheck,
     LuPlus,
+    LuPencil,
 } from "react-icons/lu";
 import { IoChevronDown } from "react-icons/io5";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -62,6 +64,7 @@ const RetailerNavbar = ({
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isStoreMenuOpen, setIsStoreMenuOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
     const [isAddStoreOpen, setIsAddStoreOpen] = useState(false);
 
     const {
@@ -378,6 +381,18 @@ const RetailerNavbar = ({
 
                                 <button
                                     type="button"
+                                    className="nav-dropdown-edit"
+                                    onClick={() => {
+                                        setIsProfileOpen(false);
+                                        setIsEditProfileOpen(true);
+                                    }}
+                                >
+                                    <LuPencil className="nav-logout-icon" />
+                                    <span>Edit Profile</span>
+                                </button>
+
+                                <button
+                                    type="button"
                                     className="nav-dropdown-logout"
                                     onClick={handleLogout}
                                 >
@@ -406,6 +421,11 @@ const RetailerNavbar = ({
                 isOpen={isAddStoreOpen}
                 onClose={() => setIsAddStoreOpen(false)}
                 onSuccess={handleStoreAdded}
+            />
+
+            <EditProfileModal
+                isOpen={isEditProfileOpen}
+                onClose={() => setIsEditProfileOpen(false)}
             />
         </header>
     );

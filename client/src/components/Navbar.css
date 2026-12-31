@@ -362,6 +362,38 @@
   line-height: 1.35;
 }
 
+.nav-dropdown-edit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #0d766e;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  margin-bottom: 2px;
+}
+
+.nav-dropdown-edit:hover {
+  background-color: #f0fdfa;
+}
+
+html.dark .nav-dropdown-edit,
+[data-theme="dark"] .nav-dropdown-edit {
+  color: #2dd4bf;
+}
+
+html.dark .nav-dropdown-edit:hover,
+[data-theme="dark"] .nav-dropdown-edit:hover {
+  background-color: rgba(45, 212, 191, 0.12);
+}
+
 .nav-dropdown-logout {
   width: 100%;
   display: inline-flex;

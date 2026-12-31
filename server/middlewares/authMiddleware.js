@@ -57,7 +57,7 @@ const authenticateToken = async (req, res, next) => {
         }
 
         const result = await pool.query(
-            `SELECT id, name, email, role
+            `SELECT id, name, email, role, city, address, search_radius_km
              FROM users
              WHERE id = $1`,
             [decoded.sub]

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
-import { LuLayoutGrid, LuMoon, LuSun, LuLogOut, LuMapPin, LuUser, LuShoppingBag } from "react-icons/lu";
+import { LuLayoutGrid, LuMoon, LuSun, LuLogOut, LuMapPin, LuUser, LuShoppingBag, LuPencil } from "react-icons/lu";
 import { apiFetch } from "../utils/apiFetch";
 import { useAuth } from "../context/AuthContext";
 import NotificationBell from "./NotificationBell";
 import SavedBagModal from "../Popups/SavedBagModal";
+import EditProfileModal from "../Popups/EditProfileModal";
 import {
     IoSearchOutline,
     IoStorefrontOutline,
@@ -31,6 +32,7 @@ const Navbar = ({ theme = "light", onToggleTheme }) => {
     const [selectedCity, setSelectedCity] = useState("Your City");
     const [selectedRadius, setSelectedRadius] = useState(10);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
     const [isBagOpen, setIsBagOpen] = useState(false);
     const [bagCount, setBagCount] = useState(() => {
         try {
@@ -349,6 +351,18 @@ const Navbar = ({ theme = "light", onToggleTheme }) => {
 
                                 <button
                                     type="button"
+                                    className="nav-dropdown-edit"
+                                    onClick={() => {
+                                        setIsProfileOpen(false);
+                                        setIsEditProfileOpen(true);
+                                    }}
+                                >
+                                    <LuPencil className="nav-logout-icon" />
+                                    <span>Edit Profile</span>
+                                </button>
+
+                                <button
+                                    type="button"
                                     className="nav-dropdown-logout"
                                     onClick={handleLogout}
                                 >
@@ -384,6 +398,18 @@ const Navbar = ({ theme = "light", onToggleTheme }) => {
                 isOpen={isBagOpen}
                 onClose={() => setIsBagOpen(false)}
                 userId={userId}
+            />
+
+            <EditProfileModal
+                isOpen={isEditProfileOpen}
+                onClose={() => setIsEditProfileOpen(false)}
+                onSaved={(updatedUser) => {
+                    setProfile(updatedUser);
+                    if (updatedUser.city) setSelectedCity(updatedUser.city);
+                    if (updatedUser.search_radius_km) {
+                        setSelectedRadius(Number(updatedUser.search_radius_km));
+                    }
+                }}
             />
         </header>
     );
