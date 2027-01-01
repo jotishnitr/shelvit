@@ -44,11 +44,14 @@ function formatINR(amount) {
 function mapBookingToCard(booking) {
     const isReady = booking.status === "ready_for_pickup";
     const isShelfCheck = booking.status === "shelf_check";
+    const canCustomerExtend = Number(booking.extended_count || 0) < 1;
     const actions = isReady
         ? [
               { label: "Show QR Pass", icon: "qr", variant: "primary" },
               { label: "Directions", icon: "directions", variant: "secondary" },
-              { label: "Extend (+2h)", icon: "extend", variant: "secondary" },
+              ...(canCustomerExtend
+                  ? [{ label: "Extend (+2h)", icon: "extend", variant: "secondary" }]
+                  : []),
           ]
         : [
               { label: "View Booking Details", icon: "ticket", variant: "primary" },
@@ -296,6 +299,9 @@ function Dashboard({ onQuickSearch }) {
                                       updated.remaining_seconds,
                                       updated.expires_at,
                                       updated.created_at
+                                  ),
+                                  actions: card.actions.filter(
+                                      (a) => a.icon !== "extend"
                                   ),
                               }
                             : card

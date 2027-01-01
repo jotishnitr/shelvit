@@ -35,13 +35,14 @@ const extendPartnerBooking = async (req, res) => {
 
         const { rows } = await client.query(
             `UPDATE bookings b
-             SET expires_at = GREATEST(COALESCE(b.expires_at, NOW()), NOW()) + INTERVAL '2 hours'
+             SET expires_at = GREATEST(COALESCE(b.expires_at, NOW()), NOW()) + INTERVAL '2 hours',
+                 extended_count = COALESCE(b.extended_count, 0) + 1
              FROM stores s
              WHERE b.id = $1
                AND b.store_id = s.id
                AND s.owner_id = $2
                AND COALESCE(b.status, '') NOT IN ('cancelled', 'completed', 'picked_up')
-             RETURNING b.id, b.user_id, b.booking_code, b.product_name, b.store_name, b.expires_at`,
+             RETURNING b.id, b.user_id, b.booking_code, b.product_name, b.store_name, b.expires_at, b.extended_count`,
             [bookingId, ownerId]
         );
 

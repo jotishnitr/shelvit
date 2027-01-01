@@ -62,6 +62,7 @@ async function getUserBookings(req, res) {
                 b.balance_due,
                 b.mrp,
                 b.status,
+                COALESCE(b.extended_count, 0)::int AS extended_count,
                 b.expires_at,
                 b.created_at,
                 GREATEST(0, EXTRACT(EPOCH FROM (b.expires_at - NOW())))::int AS remaining_seconds,
@@ -98,18 +99,33 @@ async function extendBooking(req, res) {
     try {
         const query = `
             UPDATE bookings
-            SET expires_at = GREATEST(expires_at, NOW()) + INTERVAL '2 hours'
-            WHERE id = $1 AND user_id = $2
+            SET expires_at = GREATEST(expires_at, NOW()) + INTERVAL '2 hours',
+                extended_count = COALESCE(extended_count, 0) + 1
+            WHERE id = $1
+              AND user_id = $2
+              AND COALESCE(extended_count, 0) < 1
             RETURNING
                 id,
                 booking_code,
                 expires_at,
                 created_at,
+                extended_count,
                 GREATEST(0, EXTRACT(EPOCH FROM (expires_at - NOW())))::int AS remaining_seconds;
         `;
 
         const { rows } = await pool.query(query, [bookingId, userId]);
         if (rows.length === 0) {
+            const checkRes = await pool.query(
+                `SELECT id, COALESCE(extended_count, 0)::int AS extended_count
+                 FROM bookings
+                 WHERE id = $1 AND user_id = $2`,
+                [bookingId, userId]
+            );
+            if (checkRes.rows.length > 0 && checkRes.rows[0].extended_count >= 1) {
+                return res.status(400).json({
+                    error: "You have already used your 1 free extension. Please message the store in Chat if you need more time.",
+                });
+            }
             return res.status(404).json({ error: "Booking not found" });
         }
 
@@ -221,6 +237,7 @@ async function getPastBookings(req, res) {
                 b.balance_due,
                 b.mrp,
                 b.status,
+                COALESCE(b.extended_count, 0)::int AS extended_count,
                 b.expires_at,
                 b.created_at,
                 si.id AS inventory_id,
