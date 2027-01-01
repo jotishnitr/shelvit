@@ -369,3 +369,32 @@
   background-color: #334155;
   border-color: #475569;
 }
+
+/* Unread chat message notification badge */
+.lpq-chat-btn {
+  position: relative;
+}
+
+.chat-unread-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffff;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+html.dark .chat-unread-badge,
+[data-theme="dark"] .chat-unread-badge {
+  box-shadow: 0 0 0 2px #111827;
+}

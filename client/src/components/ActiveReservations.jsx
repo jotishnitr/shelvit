@@ -41,6 +41,7 @@ export default function ActiveReservations({
     reservations = [],
     onActionClick,
     deletingId = null,
+    unreadChatCounts = {},
 }) {
     return (
         <section
@@ -188,12 +189,18 @@ export default function ActiveReservations({
                                 const isDeletingThis =
                                     action.icon === "delete" &&
                                     deletingId === item.bookingId;
+                                const unreadCount =
+                                    action.icon === "chat"
+                                        ? Number(unreadChatCounts[item.bookingId] || 0)
+                                        : 0;
 
                                 return (
                                     <button
                                         key={action.label}
                                         type="button"
-                                        className={`res-action-btn res-btn-${action.variant}`}
+                                        className={`res-action-btn res-btn-${action.variant}${
+                                            action.icon === "chat" ? " res-chat-btn" : ""
+                                        }`}
                                         disabled={isDeletingThis}
                                         onClick={() =>
                                             onActionClick && onActionClick(item, action)
@@ -207,6 +214,14 @@ export default function ActiveReservations({
                                                 ? "Cancelling..."
                                                 : action.label}
                                         </span>
+                                        {unreadCount > 0 && (
+                                            <span
+                                                className="chat-unread-badge"
+                                                aria-hidden="true"
+                                            >
+                                                {unreadCount > 9 ? "9+" : unreadCount}
+                                            </span>
+                                        )}
                                     </button>
                                 );
                             })}

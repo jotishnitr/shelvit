@@ -50,6 +50,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
     const [errorMsg, setErrorMsg] = useState("");
     const [isScannerOpen, setIsScannerOpen] = useState(false);
     const [chatBooking, setChatBooking] = useState(null);
+    const [unreadChatCounts, setUnreadChatCounts] = useState({});
     const [refreshKey, setRefreshKey] = useState(0);
 
     async function fetchDashboardData() {
@@ -153,6 +154,26 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
         return onDataRefresh(() => setRefreshKey((k) => k + 1));
     }, []);
 
+    // Track unread chat messages from shoppers on the Partner Dashboard
+    useEffect(() => {
+        function handleIncomingChat(event) {
+            const payload = event.detail;
+            if (!payload || payload.sender_role !== "user") return;
+            const bId = Number(payload.booking_id);
+            if (!bId) return;
+            if (chatBooking && Number(chatBooking.id) === bId) return;
+
+            setUnreadChatCounts((prev) => ({
+                ...prev,
+                [bId]: (prev[bId] || 0) + 1,
+            }));
+        }
+
+        window.addEventListener("shelvit-chat-message", handleIncomingChat);
+        return () =>
+            window.removeEventListener("shelvit-chat-message", handleIncomingChat);
+    }, [chatBooking?.id]);
+
     useEffect(() => {
         if (storesLoading) return;
         fetchDashboardData();
@@ -184,7 +205,16 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                     <LivePickupQueue
                         items={pickups}
                         loading={loading}
-                        onChat={(item) => setChatBooking(item)}
+                        unreadCounts={unreadChatCounts}
+                        onChat={(item) => {
+                            setUnreadChatCounts((prev) => {
+                                if (!prev[item.id]) return prev;
+                                const next = { ...prev };
+                                delete next[item.id];
+                                return next;
+                            });
+                            setChatBooking(item);
+                        }}
                         onAction={(item) => {
                             if (item.status === "ready_for_pickup") {
                                 setIsScannerOpen(true);

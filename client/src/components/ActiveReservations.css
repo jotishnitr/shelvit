@@ -381,6 +381,10 @@
   transform: scale(0.985);
 }
 
+.res-chat-btn {
+  position: relative;
+}
+
 .res-btn-icon {
   display: inline-flex;
   align-items: center;

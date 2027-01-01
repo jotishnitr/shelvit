@@ -179,6 +179,7 @@ function Dashboard({ onQuickSearch }) {
     const [savedStores, setSavedStores] = useState([]);
     const [qrBooking, setQrBooking] = useState(null);
     const [chatBooking, setChatBooking] = useState(null);
+    const [unreadChatCounts, setUnreadChatCounts] = useState({});
     const [isSavedStoresOpen, setIsSavedStoresOpen] = useState(false);
     const [deletingBookingId, setDeletingBookingId] = useState(null);
     const [rebookingId, setRebookingId] = useState(null);
@@ -190,6 +191,26 @@ function Dashboard({ onQuickSearch }) {
     useEffect(() => {
         return onDataRefresh(() => setRefreshKey((k) => k + 1));
     }, []);
+
+    // Track unread chat messages from storekeepers on the Shopper Dashboard
+    useEffect(() => {
+        function handleIncomingChat(event) {
+            const payload = event.detail;
+            if (!payload || payload.sender_role !== "store") return;
+            const bId = Number(payload.booking_id);
+            if (!bId) return;
+            if (chatBooking && Number(chatBooking.bookingId) === bId) return;
+
+            setUnreadChatCounts((prev) => ({
+                ...prev,
+                [bId]: (prev[bId] || 0) + 1,
+            }));
+        }
+
+        window.addEventListener("shelvit-chat-message", handleIncomingChat);
+        return () =>
+            window.removeEventListener("shelvit-chat-message", handleIncomingChat);
+    }, [chatBooking?.bookingId]);
 
     function requireAuth() {
         if (!isSignedIn) {
@@ -326,6 +347,12 @@ function Dashboard({ onQuickSearch }) {
         }
 
         if (action.icon === "chat") {
+            setUnreadChatCounts((prev) => {
+                if (!prev[item.bookingId]) return prev;
+                const next = { ...prev };
+                delete next[item.bookingId];
+                return next;
+            });
             setChatBooking(item);
             return;
         }
@@ -458,6 +485,7 @@ function Dashboard({ onQuickSearch }) {
                 reservations={activeReservations}
                 onActionClick={handleBookingAction}
                 deletingId={deletingBookingId}
+                unreadChatCounts={unreadChatCounts}
             />
             <PriceRadar
                 watchlistCount={filteredRadarAlerts.length}

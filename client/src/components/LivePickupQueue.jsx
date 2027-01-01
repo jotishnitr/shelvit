@@ -7,6 +7,7 @@ export default function LivePickupQueue({
     loading = false,
     onAction,
     onChat,
+    unreadCounts = {},
 }) {
     const [activeFilter, setActiveFilter] = useState("all");
 
@@ -161,17 +162,25 @@ export default function LivePickupQueue({
                                         {item.timeLeft}
                                     </span>
 
-                                    {onChat && (
-                                        <button
-                                            type="button"
-                                            className="lpq-action-btn secondary"
-                                            onClick={() => onChat(item)}
-                                            aria-label={`Chat with ${item.customerName}`}
-                                        >
-                                            <LuMessageSquare aria-hidden="true" />
-                                            <span>Chat</span>
-                                        </button>
-                                    )}
+                                    {onChat && (() => {
+                                        const unread = Number(unreadCounts[item.id] || 0);
+                                        return (
+                                            <button
+                                                type="button"
+                                                className="lpq-action-btn secondary lpq-chat-btn"
+                                                onClick={() => onChat(item)}
+                                                aria-label={`Chat with ${item.customerName}${unread > 0 ? `, ${unread} unread messages` : ""}`}
+                                            >
+                                                <LuMessageSquare aria-hidden="true" />
+                                                <span>Chat</span>
+                                                {unread > 0 && (
+                                                    <span className="chat-unread-badge" aria-hidden="true">
+                                                        {unread > 9 ? "9+" : unread}
+                                                    </span>
+                                                )}
+                                            </button>
+                                        );
+                                    })()}
 
                                     <button
                                         type="button"
