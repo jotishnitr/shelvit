@@ -9,6 +9,7 @@ import PriceRadar from "../components/PriceRadar";
 import PastBookings from "../components/PastBookings";
 import QrPassModal from "../Popups/QrPassModal";
 import SavedBagModal from "../Popups/SavedBagModal";
+import ChatModal from "../Popups/ChatModal";
 import { apiFetch } from "../utils/apiFetch";
 import { emitDataRefresh, onDataRefresh } from "../utils/refreshBus";
 
@@ -61,6 +62,12 @@ function mapBookingToCard(booking) {
             variant: "secondary",
         });
     }
+
+    actions.push({
+        label: "Chat Store",
+        icon: "chat",
+        variant: "secondary",
+    });
 
     actions.push({
         label: "Cancel",
@@ -171,6 +178,7 @@ function Dashboard({ onQuickSearch }) {
     const [radarAlerts, setRadarAlerts] = useState([]);
     const [savedStores, setSavedStores] = useState([]);
     const [qrBooking, setQrBooking] = useState(null);
+    const [chatBooking, setChatBooking] = useState(null);
     const [isSavedStoresOpen, setIsSavedStoresOpen] = useState(false);
     const [deletingBookingId, setDeletingBookingId] = useState(null);
     const [rebookingId, setRebookingId] = useState(null);
@@ -314,6 +322,11 @@ function Dashboard({ onQuickSearch }) {
             } finally {
                 setDeletingBookingId(null);
             }
+            return;
+        }
+
+        if (action.icon === "chat") {
+            setChatBooking(item);
             return;
         }
 
@@ -470,6 +483,13 @@ function Dashboard({ onQuickSearch }) {
                 onClose={() => setIsSavedStoresOpen(false)}
                 userId={userId}
                 initialTab="stores"
+            />
+            <ChatModal
+                isOpen={Boolean(chatBooking)}
+                onClose={() => setChatBooking(null)}
+                booking={chatBooking}
+                currentUser={savedUser}
+                role="user"
             />
         </div>
     );

@@ -21,6 +21,7 @@ const stockSettingsRoutes = require("./routes/stockSettingsRoutes");
 const pickupStatsRoutes = require("./routes/pickupStatsRoutes");
 const partnerBookingsRoutes = require("./routes/partnerBookingsRoutes");
 const notificationsRoutes = require("./routes/notificationsRoutes");
+const chatRoutes = require("./routes/chatRoutes");
 const { wakeupServer, startKeepAlive } = require("./controllers/wakeupController");
 const { startExpireBookingsJob } = require("./utils/expireBookingJob");
 const { createServer } = require("http");
@@ -75,6 +76,7 @@ app.use("/api/partner/stock-settings", stockSettingsRoutes);
 app.use("/api/partner/pickup-stats", pickupStatsRoutes);
 app.use("/api/partner/bookings", partnerBookingsRoutes);
 app.use("/api/notifications", notificationsRoutes);
+app.use("/api/chat", chatRoutes);
 app.use("/api/partner", partnerRoutes);
 app.use("/api", getSearchedProductsRoutes);
 

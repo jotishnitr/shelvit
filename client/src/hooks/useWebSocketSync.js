@@ -49,6 +49,11 @@ export function useWebSocketSync() {
             ws.onmessage = (event) => {
                 try {
                     const data = JSON.parse(event.data);
+                    if (data.type === "CHAT_MESSAGE") {
+                        window.dispatchEvent(
+                            new CustomEvent("shelvit-chat-message", { detail: data.payload })
+                        );
+                    }
                     if (data && BOOKING_WS_EVENTS.has(data.type)) {
                         emitDataRefresh();
                     }

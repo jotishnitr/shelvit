@@ -6,6 +6,7 @@ import LivePickupQueue from "../components/LivePickupQueue";
 import LocalDemandRadar from "../components/LocalDemandRadar";
 import LowStockAlerts from "../components/LowStockAlerts";
 import QrScannerModal from "../Popups/QrScannerModal";
+import ChatModal from "../Popups/ChatModal";
 import { usePartnerStore } from "../context/PartnerStoreContext";
 import { apiFetch } from "../utils/apiFetch";
 import { onDataRefresh } from "../utils/refreshBus";
@@ -48,6 +49,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
     const [loading, setLoading] = useState(true);
     const [errorMsg, setErrorMsg] = useState("");
     const [isScannerOpen, setIsScannerOpen] = useState(false);
+    const [chatBooking, setChatBooking] = useState(null);
     const [refreshKey, setRefreshKey] = useState(0);
 
     async function fetchDashboardData() {
@@ -182,6 +184,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                     <LivePickupQueue
                         items={pickups}
                         loading={loading}
+                        onChat={(item) => setChatBooking(item)}
                         onAction={(item) => {
                             if (item.status === "ready_for_pickup") {
                                 setIsScannerOpen(true);
@@ -215,6 +218,13 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                 isOpen={isScannerOpen}
                 onClose={() => setIsScannerOpen(false)}
                 onCompleted={fetchDashboardData}
+            />
+
+            <ChatModal
+                isOpen={Boolean(chatBooking)}
+                onClose={() => setChatBooking(null)}
+                booking={chatBooking}
+                role="store"
             />
         </div>
     );

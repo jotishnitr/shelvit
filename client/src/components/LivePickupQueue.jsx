@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { LuClipboardCheck, LuClock, LuQrCode, LuCheck } from "react-icons/lu";
+import { LuClipboardCheck, LuClock, LuQrCode, LuCheck, LuMessageSquare } from "react-icons/lu";
 import "./LivePickupQueue.css";
 
 export default function LivePickupQueue({
     items = [],
     loading = false,
     onAction,
+    onChat,
 }) {
     const [activeFilter, setActiveFilter] = useState("all");
 
@@ -159,6 +160,18 @@ export default function LivePickupQueue({
                                         <LuClock aria-hidden="true" />
                                         {item.timeLeft}
                                     </span>
+
+                                    {onChat && (
+                                        <button
+                                            type="button"
+                                            className="lpq-action-btn secondary"
+                                            onClick={() => onChat(item)}
+                                            aria-label={`Chat with ${item.customerName}`}
+                                        >
+                                            <LuMessageSquare aria-hidden="true" />
+                                            <span>Chat</span>
+                                        </button>
+                                    )}
 
                                     <button
                                         type="button"
