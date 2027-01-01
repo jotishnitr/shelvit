@@ -1,5 +1,5 @@
 const pool = require("../config/db");
-
+const { sendToUser, sendToStore, broadcastToUsers } = require('../utils/socket.js');
 // Helper: creates booking notifications for both the shopper and the store owner
 async function createBookingNotifications(
     client,
@@ -121,6 +121,42 @@ async function createBooking(req, res) {
         });
 
         await client.query("COMMIT");
+
+        // Send live WebSocket updates to the store, the booking user, and all shoppers
+        sendToStore(inv.store_id, {
+            type: "NEW_BOOKING",
+            payload: {
+                userId,
+                storeId: inv.store_id,
+                productId: inv.product_id,
+                inventoryId: inv.id,
+                bookingCode,
+                productName: details.product_name,
+                remainingStock: inv.stock_count,
+            },
+        });
+
+        sendToUser(userId, {
+            type: "BOOKING_CONFIRMED",
+            payload: {
+                storeId: inv.store_id,
+                productId: inv.product_id,
+                inventoryId: inv.id,
+                bookingCode,
+                status: "shelf_check",
+            },
+        });
+
+        broadcastToUsers({
+            type: "STOCK_UPDATED",
+            payload: {
+                storeId: inv.store_id,
+                productId: inv.product_id,
+                inventoryId: inv.id,
+                remainingStock: inv.stock_count,
+            },
+        });
+
         return res.status(201).json({
             booking: insertRes.rows[0],
             remaining_stock: inv.stock_count,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
+import { useWebSocketSync } from "./hooks/useWebSocketSync";
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import SearchProducts from "./pages/SearchProducts";
@@ -52,6 +53,7 @@ function ProtectedRoute({ children, requiredRole = null }) {
 }
 
 function App() {
+  useWebSocketSync();
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isSignedIn, authLoading } = useAuth();

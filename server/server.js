@@ -23,10 +23,17 @@ const partnerBookingsRoutes = require("./routes/partnerBookingsRoutes");
 const notificationsRoutes = require("./routes/notificationsRoutes");
 const { wakeupServer, startKeepAlive } = require("./controllers/wakeupController");
 const { startExpireBookingsJob } = require("./utils/expireBookingJob");
+const { createServer } = require("http");
+const { initWebSocket } = require("./utils/socket.js");
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+const server = createServer(app);
+
+// Initialize WebSocket server once
+initWebSocket(server);
 
 async function testDB() {
     try {
@@ -86,7 +93,7 @@ app.get("/api/health", (req, res) => {
 
 app.get("/api/wakeup", wakeupServer);
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
     console.log(`🚀 Server is running on http://localhost:${PORT}`);
     startKeepAlive();
     startExpireBookingsJob();
