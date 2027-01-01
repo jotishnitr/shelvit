@@ -5,6 +5,7 @@ import {
     LuArrowRight,
     LuCircleCheck,
     LuCircleX,
+    LuClock,
     LuRotateCcw,
     LuHeadphones,
     LuCamera,
@@ -92,6 +93,7 @@ export default function PastBookings({
                             const statusLower = (booking.status || "").toLowerCase();
                             const isCompleted =
                                 statusLower === "completed" || statusLower === "done";
+                            const isExpired = statusLower === "expired";
                             const totalPrice =
                                 Number(booking.advance_paid || 0) +
                                 Number(booking.balance_due || 0);
@@ -135,16 +137,24 @@ export default function PastBookings({
                                                     className={`past-status-badge ${
                                                         isCompleted
                                                             ? "past-status-completed"
+                                                            : isExpired
+                                                            ? "past-status-expired"
                                                             : "past-status-cancelled"
                                                     }`}
                                                 >
                                                     {isCompleted ? (
                                                         <LuCircleCheck className="past-status-icon" />
+                                                    ) : isExpired ? (
+                                                        <LuClock className="past-status-icon" />
                                                     ) : (
                                                         <LuCircleX className="past-status-icon" />
                                                     )}
                                                     <span>
-                                                        {isCompleted ? "Completed" : "Cancelled"}
+                                                        {isCompleted
+                                                            ? "Completed"
+                                                            : isExpired
+                                                            ? "Expired"
+                                                            : "Cancelled"}
                                                     </span>
                                                 </span>
                                                 {booking.created_at && (

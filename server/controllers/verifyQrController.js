@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { sendToUser, sendToStore } = require("../utils/socket.js");
 
 // POST /api/partner/bookings/verify-qr
 // Verifies a scanned QR code (or manually entered booking code) against the partner's store.
@@ -112,8 +113,8 @@ const completeBooking = async (req, res) => {
              WHERE b.id = $1
                AND b.store_id = s.id
                AND s.owner_id = $2
-               AND COALESCE(b.status, '') NOT IN ('done', 'completed', 'picked_up', 'cancelled')
-             RETURNING b.id, b.user_id, b.booking_code, b.product_name, b.store_name, b.advance_paid, b.balance_due`,
+               AND COALESCE(b.status, '') NOT IN ('done', 'completed', 'picked_up', 'cancelled', 'expired')
+             RETURNING b.id, b.user_id, b.store_id, b.booking_code, b.product_name, b.store_name, b.advance_paid, b.balance_due`,
             [bookingId, ownerId]
         );
 
@@ -153,6 +154,17 @@ const completeBooking = async (req, res) => {
         }
 
         await client.query("COMMIT");
+
+        const wsEvent = {
+            type: "BOOKING_COMPLETED",
+            payload: {
+                bookingId: booking.id,
+                storeId: booking.store_id,
+                bookingCode: booking.booking_code,
+            },
+        };
+        sendToUser(booking.user_id, wsEvent);
+        sendToStore(booking.store_id, wsEvent);
 
         return res.status(200).json({
             success: true,

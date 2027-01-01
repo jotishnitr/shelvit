@@ -180,6 +180,15 @@
   color: #dc2626;
 }
 
+.past-status-expired {
+  color: #d97706;
+}
+
+html.dark .past-status-expired,
+[data-theme="dark"] .past-status-expired {
+  color: #fbbf24;
+}
+
 .past-status-icon {
   font-size: 13px;
 }

@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { sendToUser, sendToStore, broadcastToUsers } = require("../utils/socket.js");
 
 // Shared helper: inserts notifications for both the shopper and the storekeeper
 async function notifyBoth(executor, { shopperId, ownerId, shopperTitle, shopperMsg, ownerTitle, ownerMsg }) {
@@ -41,8 +42,8 @@ const extendPartnerBooking = async (req, res) => {
              WHERE b.id = $1
                AND b.store_id = s.id
                AND s.owner_id = $2
-               AND COALESCE(b.status, '') NOT IN ('cancelled', 'completed', 'picked_up')
-             RETURNING b.id, b.user_id, b.booking_code, b.product_name, b.store_name, b.expires_at, b.extended_count`,
+               AND COALESCE(b.status, '') NOT IN ('cancelled', 'completed', 'picked_up', 'done', 'expired')
+             RETURNING b.id, b.user_id, b.store_id, b.booking_code, b.product_name, b.store_name, b.expires_at, b.extended_count`,
             [bookingId, ownerId]
         );
 
@@ -65,6 +66,13 @@ const extendPartnerBooking = async (req, res) => {
         });
 
         await client.query("COMMIT");
+
+        const wsEvent = {
+            type: "BOOKING_UPDATED",
+            payload: { bookingId: booking.id, storeId: booking.store_id, bookingCode: booking.booking_code },
+        };
+        sendToUser(booking.user_id, wsEvent);
+        sendToStore(booking.store_id, wsEvent);
 
         return res.status(200).json({
             success: true,
@@ -104,7 +112,7 @@ const releasePartnerBooking = async (req, res) => {
              WHERE b.id = $1
                AND b.store_id = s.id
                AND s.owner_id = $2
-               AND COALESCE(b.status, '') NOT IN ('cancelled', 'completed', 'picked_up')
+               AND COALESCE(b.status, '') NOT IN ('cancelled', 'completed', 'picked_up', 'done', 'expired')
              RETURNING b.id, b.user_id, b.store_id, b.product_id, b.booking_code, b.product_name, b.store_name`,
             [bookingId, ownerId]
         );
@@ -137,6 +145,17 @@ const releasePartnerBooking = async (req, res) => {
         });
 
         await client.query("COMMIT");
+
+        const wsEvent = {
+            type: "BOOKING_CANCELLED",
+            payload: { bookingId: booking.id, storeId: booking.store_id, productId: booking.product_id },
+        };
+        sendToUser(booking.user_id, wsEvent);
+        sendToStore(booking.store_id, wsEvent);
+        broadcastToUsers({
+            type: "STOCK_UPDATED",
+            payload: { storeId: booking.store_id, productId: booking.product_id },
+        });
 
         return res.status(200).json({
             success: true,

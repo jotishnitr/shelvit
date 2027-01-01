@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { sendToUser, sendToStore } = require("../utils/socket.js");
 
 // PATCH /api/partner/bookings/:bookingId/assign-bay
 // Updates `bookings.pickup_spot` (e.g. "Counter Bay #03") and sets status to 'ready_for_pickup'.
@@ -23,7 +24,7 @@ const assignCounterBay = async (req, res) => {
              WHERE b.id = $2
                AND b.store_id = s.id
                AND s.owner_id = $3
-             RETURNING b.id, b.user_id, b.booking_code, b.product_name, b.store_name, b.pickup_spot, b.status`,
+             RETURNING b.id, b.user_id, b.store_id, b.booking_code, b.product_name, b.store_name, b.pickup_spot, b.status`,
             [pickupSpot, bookingId, ownerId]
         );
 
@@ -47,6 +48,19 @@ const assignCounterBay = async (req, res) => {
                 ]
             ).catch((err) => console.error("Notification error:", err.message));
         }
+
+        const wsEvent = {
+            type: "BOOKING_UPDATED",
+            payload: {
+                bookingId: booking.id,
+                storeId: booking.store_id,
+                bookingCode: booking.booking_code,
+                pickupSpot: booking.pickup_spot,
+                status: booking.status,
+            },
+        };
+        sendToUser(booking.user_id, wsEvent);
+        sendToStore(booking.store_id, wsEvent);
 
         return res.status(200).json({
             success: true,

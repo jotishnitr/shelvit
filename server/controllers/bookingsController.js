@@ -247,7 +247,7 @@ async function getPastBookings(req, res) {
             LEFT JOIN store_inventory si
                 ON si.store_id = b.store_id AND si.product_id = b.product_id
             WHERE b.user_id = $1
-              AND LOWER(b.status) IN ('completed', 'done', 'cancelled')
+              AND LOWER(b.status) IN ('completed', 'done', 'cancelled', 'expired')
             ORDER BY b.created_at DESC;
         `;
 

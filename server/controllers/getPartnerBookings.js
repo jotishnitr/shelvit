@@ -76,10 +76,11 @@ const getPartnerBookings = async (req, res) => {
                 status === "picked_up";
             const isCancelled = status === "cancelled";
             const isExpired =
-                !isCompleted &&
-                !isCancelled &&
-                remainingSeconds !== null &&
-                remainingSeconds <= 0;
+                status === "expired" ||
+                (!isCompleted &&
+                    !isCancelled &&
+                    remainingSeconds !== null &&
+                    remainingSeconds <= 0);
 
             return {
                 id: row.id,

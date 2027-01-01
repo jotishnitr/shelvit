@@ -20,6 +20,10 @@ function getWebSocketBaseUrl() {
 const BOOKING_WS_EVENTS = new Set([
     "NEW_BOOKING",
     "BOOKING_CONFIRMED",
+    "BOOKING_CANCELLED",
+    "BOOKING_UPDATED",
+    "BOOKING_COMPLETED",
+    "BOOKING_EXPIRED",
     "STOCK_UPDATED",
 ]);
 

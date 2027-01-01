@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { sendToUser, sendToStore, broadcastToUsers } = require("./socket.js");
 
 /**
  * Finds active bookings that are past expires_at + 30 min grace period:
@@ -78,6 +79,26 @@ async function expireOverdueBookings() {
         await client.query("COMMIT");
 
         if (rows.length > 0) {
+            for (const booking of rows) {
+                const wsEvent = {
+                    type: "BOOKING_EXPIRED",
+                    payload: {
+                        bookingId: booking.id,
+                        storeId: booking.store_id,
+                        productId: booking.product_id,
+                        bookingCode: booking.booking_code,
+                    },
+                };
+                sendToUser(booking.user_id, wsEvent);
+                sendToStore(booking.store_id, wsEvent);
+                broadcastToUsers({
+                    type: "STOCK_UPDATED",
+                    payload: {
+                        storeId: booking.store_id,
+                        productId: booking.product_id,
+                    },
+                });
+            }
             console.log(`Expired ${rows.length} overdue booking(s) and restored stock.`);
         }
     } catch (error) {

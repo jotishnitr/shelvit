@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { sendToUser, sendToStore, broadcastToUsers } = require("../utils/socket.js");
 
 /**
  * DELETE /api/bookings/:bookingId
@@ -89,6 +90,25 @@ const deleteBooking = async (req, res) => {
         }
 
         await client.query("COMMIT");
+
+        const wsEvent = {
+            type: "BOOKING_CANCELLED",
+            payload: {
+                bookingId,
+                storeId: booking.store_id,
+                productId: booking.product_id,
+                bookingCode: booking.booking_code,
+            },
+        };
+        sendToUser(userId, wsEvent);
+        sendToStore(booking.store_id, wsEvent);
+        broadcastToUsers({
+            type: "STOCK_UPDATED",
+            payload: {
+                storeId: booking.store_id,
+                productId: booking.product_id,
+            },
+        });
 
         return res.status(200).json({
             message: "Booking cancelled successfully",
