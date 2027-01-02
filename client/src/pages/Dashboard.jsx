@@ -379,12 +379,12 @@ function Dashboard({ onQuickSearch }) {
 
         try {
             const response = await apiFetch(
-                "/api/create-booking",
+                "/api/booking-requests",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        inventory_id: item.inventory_id || undefined,
+                        store_inventory_id: item.inventory_id || undefined,
                         product_id: item.product_id || undefined,
                         store_id: item.store_id || undefined,
                     }),
@@ -393,11 +393,11 @@ function Dashboard({ onQuickSearch }) {
 
             const data = await response.json();
             if (!response.ok) {
-                alert(data.error || "Could not book this item.");
+                alert(data.message || data.error || "Could not send booking request.");
                 return false;
             }
 
-            alert(`Booked! Pass ID: ${data.booking.booking_code}`);
+            alert("Booking request sent! Waiting for the storekeeper to confirm shelf stock.");
             emitDataRefresh();
             return true;
         } catch (error) {
@@ -436,21 +436,21 @@ function Dashboard({ onQuickSearch }) {
 
         setRebookingId(booking.id);
         try {
-            const response = await apiFetch("/api/create-booking", {
+            const response = await apiFetch("/api/booking-requests", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    inventory_id: booking.inventory_id || undefined,
+                    store_inventory_id: booking.inventory_id || undefined,
                     store_id: booking.store_id || undefined,
                     product_id: booking.product_id || undefined,
                 }),
             });
             const data = await response.json();
             if (!response.ok) {
-                alert(data.error || "Could not re-book this item.");
+                alert(data.message || data.error || "Could not send booking request.");
                 return;
             }
-            alert(`Re-booked! Pass ID: ${data.booking.booking_code}`);
+            alert("Re-book request sent! Waiting for the storekeeper to confirm shelf stock.");
             emitDataRefresh();
         } catch (error) {
             console.error("Error re-booking item:", error);

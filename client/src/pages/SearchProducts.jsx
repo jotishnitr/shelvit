@@ -127,12 +127,12 @@ export default function SearchProducts({ initialQuery = "" }) {
     async function handleReserve(item) {
         try {
             const response = await apiFetch(
-                "/api/create-booking",
+                "/api/booking-requests",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        inventory_id: item.inventory_id,
+                        store_inventory_id: item.inventory_id,
                         store_id: item.store_id,
                         product_id: item.product_id,
                     }),
@@ -141,21 +141,14 @@ export default function SearchProducts({ initialQuery = "" }) {
 
             const data = await response.json();
             if (!response.ok) {
-                alert(data.error || "Could not book this item.");
+                alert(data.message || data.error || "Could not send booking request.");
                 return;
             }
 
-            // Update stock count right away on that store's card
-            setProducts((prev) =>
-                prev.map((p) =>
-                    p.inventory_id === item.inventory_id
-                        ? { ...p, stock_count: data.remaining_stock }
-                        : p
-                )
-            );
-            alert(`Booked! Pass ID: ${data.booking.booking_code}`);
+            alert("Booking request sent! Waiting for the storekeeper to confirm shelf stock.");
         } catch (error) {
             console.error("Error booking item:", error);
+            alert("Server is temporarily unavailable. Please try again in a moment.");
         }
     }
 

@@ -12,6 +12,7 @@ import PartnerLogin from "./pages/PartnerLogin";
 import PartnerDashboard from "./pages/PartnerDashboard";
 import PartnerInventory from "./pages/PartnerInventory";
 import PartnerPickups from "./pages/PartnerPickups";
+import PartnerRequests from "./pages/PartnerRequests";
 
 function ShopperOrGuestRoute({ children }) {
   const { user, authLoading } = useAuth();
@@ -154,6 +155,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="partner">
               <PartnerPickups theme={theme} onToggleTheme={toggleTheme} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/partner/requests"
+          element={
+            <ProtectedRoute requiredRole="partner">
+              <PartnerRequests theme={theme} onToggleTheme={toggleTheme} />
             </ProtectedRoute>
           }
         />

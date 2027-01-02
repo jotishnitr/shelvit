@@ -25,6 +25,9 @@ const BOOKING_WS_EVENTS = new Set([
     "BOOKING_COMPLETED",
     "BOOKING_EXPIRED",
     "STOCK_UPDATED",
+    "BOOKING_PENDING_REQUEST",
+    "REQUEST_ACCEPTED",
+    "REQUEST_REJECTED",
 ]);
 
 export function useWebSocketSync() {

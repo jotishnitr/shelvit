@@ -2,7 +2,7 @@ import {
     LuBanknote,
     LuClipboardList,
     LuBadgeCheck,
-    LuRadio,
+    LuInbox,
 } from "react-icons/lu";
 import "./PartnerStatsCards.css";
 
@@ -13,13 +13,14 @@ const DEFAULT_STATS = {
     activePickupsNote: "0 ready at counter · 0 booked today",
     conversionRate: "0%",
     conversionNote: "0 of 0 completed",
-    posHealth: "99.98%",
-    posHealthNote: "Synced just now · Store POS",
+    pendingRequests: 0,
+    pendingRequestsNote: "Waiting for shelf check",
 };
 
 export default function PartnerStatsCards({
     stats = DEFAULT_STATS,
     loading = false,
+    onRequestsClick,
 }) {
     return (
         <section className="pstats-grid" aria-label="Retailer Key Metrics">
@@ -86,22 +87,43 @@ export default function PartnerStatsCards({
                 </p>
             </article>
 
-            {/* Card 4: POS Sync Health */}
-            <article className="pstats-card">
+            {/* Card 4: Pending Booking Requests */}
+            <article
+                className="pstats-card"
+                onClick={onRequestsClick}
+                style={onRequestsClick ? { cursor: "pointer" } : undefined}
+                role={onRequestsClick ? "button" : undefined}
+                tabIndex={onRequestsClick ? 0 : undefined}
+                onKeyDown={
+                    onRequestsClick
+                        ? (e) => {
+                              if (e.key === "Enter" || e.key === " ") onRequestsClick();
+                          }
+                        : undefined
+                }
+            >
                 <div className="pstats-top">
-                    <span className="pstats-label">POS Sync Health</span>
+                    <span className="pstats-label">Pending Requests</span>
                     <span
                         className="pstats-icon pstats-icon-teal"
                         aria-hidden="true"
                     >
-                        <LuRadio />
+                        <LuInbox />
                     </span>
                 </div>
                 <div className="pstats-value-row">
-                    <span className="pstats-value">{stats.posHealth}</span>
-                    <span className="pstats-live-dot" aria-hidden="true" />
+                    <span className="pstats-value">
+                        {loading ? "—" : (stats.pendingRequests ?? 0)}
+                    </span>
+                    {!loading && Number(stats.pendingRequests || 0) > 0 && (
+                        <span className="pstats-live-dot" aria-hidden="true" />
+                    )}
                 </div>
-                <p className="pstats-note">{stats.posHealthNote}</p>
+                <p className="pstats-note">
+                    {loading
+                        ? "Checking requests..."
+                        : stats.pendingRequestsNote || "Click to review requests"}
+                </p>
             </article>
         </section>
     );

@@ -116,12 +116,12 @@ export default function StoreInventoryModal({ store, onClose }) {
 
         try {
             const res = await apiFetch(
-                "/api/create-booking",
+                "/api/booking-requests",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        inventory_id: item.inventory_id,
+                        store_inventory_id: item.inventory_id,
                         store_id: item.store_id,
                         product_id: item.product_id,
                     }),
@@ -130,18 +130,10 @@ export default function StoreInventoryModal({ store, onClose }) {
             const data = await res.json();
 
             if (!res.ok) {
-                setErrorMsg(data.error || "Could not book this item.");
+                setErrorMsg(data.message || data.error || "Could not send booking request.");
                 return;
             }
 
-            // Update remaining stock count live inside the modal
-            setProducts((prev) =>
-                prev.map((p) =>
-                    p.inventory_id === item.inventory_id
-                        ? { ...p, stock_count: data.remaining_stock }
-                        : p
-                )
-            );
             setBookedIds((prev) =>
                 prev.includes(item.inventory_id)
                     ? prev

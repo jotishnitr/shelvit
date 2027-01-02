@@ -59,7 +59,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
         const qs = activeStoreId ? `?storeId=${activeStoreId}` : "";
 
         try {
-            const [statsRes, pickupsRes, radarRes, alertsRes] =
+            const [statsRes, pickupsRes, radarRes, alertsRes, requestsRes] =
                 await Promise.all([
                     apiFetch(`/api/partner/stats${qs}`),
                     apiFetch(
@@ -71,7 +71,16 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                     apiFetch(
                         `/api/partner/stock-alerts${qs}`
                     ),
+                    apiFetch(
+                        `/api/booking-requests/partner${qs}`
+                    ),
                 ]);
+
+            let pendingCount = 0;
+            if (requestsRes.ok) {
+                const reqData = await requestsRes.json().catch(() => ({}));
+                pendingCount = Number(reqData.count ?? reqData.bookingRequests?.length ?? 0);
+            }
 
             if (!statsRes.ok) {
                 const errData = await statsRes.json().catch(() => ({}));
@@ -96,8 +105,11 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                     activePickupsNote: `${s.readyAtCounter ?? 0} ready at counter · ${s.todayBookingCount ?? 0} booked today`,
                     conversionRate: `${s.conversionRate ?? 0}%`,
                     conversionNote: `${s.completedPickups ?? 0} of ${s.totalBookings ?? 0} completed`,
-                    posHealth: "99.98%",
-                    posHealthNote: "Synced just now · Store POS",
+                    pendingRequests: pendingCount,
+                    pendingRequestsNote:
+                        pendingCount > 0
+                            ? "Click to accept or reject"
+                            : "No pending requests",
                 });
             }
 
@@ -200,7 +212,11 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                         {errorMsg}
                     </div>
                 )}
-                <PartnerStatsCards stats={stats} loading={loading} />
+                <PartnerStatsCards
+                    stats={stats}
+                    loading={loading}
+                    onRequestsClick={() => navigate("/partner/requests")}
+                />
                 <div className="partner-main-grid">
                     <LivePickupQueue
                         items={pickups}

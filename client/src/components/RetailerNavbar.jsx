@@ -20,6 +20,7 @@ import {
     LuShieldCheck,
     LuPlus,
     LuPencil,
+    LuInbox,
 } from "react-icons/lu";
 import { IoChevronDown } from "react-icons/io5";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -42,6 +43,12 @@ const DEFAULT_NAV_ITEMS = [
         label: "Pickup Holds",
         icon: LuClipboardCheck,
         path: "/partner/pickups",
+    },
+    {
+        id: "requests",
+        label: "Requests",
+        icon: LuInbox,
+        path: "/partner/requests",
     },
 ];
 
