@@ -50,7 +50,13 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
     const [errorMsg, setErrorMsg] = useState("");
     const [isScannerOpen, setIsScannerOpen] = useState(false);
     const [chatBooking, setChatBooking] = useState(null);
-    const [unreadChatCounts, setUnreadChatCounts] = useState({});
+    const [unreadChatCounts, setUnreadChatCounts] = useState(() => {
+        try {
+            return JSON.parse(sessionStorage.getItem("shelvit-unread-chat-store") || "{}");
+        } catch {
+            return {};
+        }
+    });
     const [refreshKey, setRefreshKey] = useState(0);
 
     async function fetchDashboardData() {
@@ -168,19 +174,52 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
 
     // Track unread chat messages from shoppers on the Partner Dashboard
     useEffect(() => {
+        function syncUnreadFromStorage() {
+            try {
+                const stored = JSON.parse(
+                    sessionStorage.getItem("shelvit-unread-chat-store") || "{}"
+                );
+                if (chatBooking?.id) {
+                    delete stored[String(chatBooking.id)];
+                    sessionStorage.setItem(
+                        "shelvit-unread-chat-store",
+                        JSON.stringify(stored)
+                    );
+                }
+                setUnreadChatCounts(stored);
+            } catch {
+                // ignore storage errors
+            }
+        }
+
         function handleIncomingChat(event) {
             const payload = event.detail;
             if (!payload || payload.sender_role !== "user") return;
-            const bId = Number(payload.booking_id);
+            const bId = String(payload.booking_id);
             if (!bId) return;
-            if (chatBooking && Number(chatBooking.id) === bId) return;
 
-            setUnreadChatCounts((prev) => ({
-                ...prev,
-                [bId]: (prev[bId] || 0) + 1,
-            }));
+            if (chatBooking && String(chatBooking.id) === bId) {
+                try {
+                    const stored = JSON.parse(
+                        sessionStorage.getItem("shelvit-unread-chat-store") || "{}"
+                    );
+                    if (stored[bId]) {
+                        delete stored[bId];
+                        sessionStorage.setItem(
+                            "shelvit-unread-chat-store",
+                            JSON.stringify(stored)
+                        );
+                    }
+                } catch {
+                    // ignore
+                }
+                return;
+            }
+
+            syncUnreadFromStorage();
         }
 
+        syncUnreadFromStorage();
         window.addEventListener("shelvit-chat-message", handleIncomingChat);
         return () =>
             window.removeEventListener("shelvit-chat-message", handleIncomingChat);
@@ -223,10 +262,19 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                         loading={loading}
                         unreadCounts={unreadChatCounts}
                         onChat={(item) => {
+                            const key = String(item.id);
                             setUnreadChatCounts((prev) => {
-                                if (!prev[item.id]) return prev;
                                 const next = { ...prev };
+                                delete next[key];
                                 delete next[item.id];
+                                try {
+                                    sessionStorage.setItem(
+                                        "shelvit-unread-chat-store",
+                                        JSON.stringify(next)
+                                    );
+                                } catch {
+                                    // ignore
+                                }
                                 return next;
                             });
                             setChatBooking(item);

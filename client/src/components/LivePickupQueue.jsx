@@ -163,7 +163,11 @@ export default function LivePickupQueue({
                                     </span>
 
                                     {onChat && (() => {
-                                        const unread = Number(unreadCounts[item.id] || 0);
+                                        const unread = Number(
+                                            unreadCounts[String(item.id)] ??
+                                                unreadCounts[item.id] ??
+                                                0
+                                        );
                                         return (
                                             <button
                                                 type="button"
