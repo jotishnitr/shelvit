@@ -42,21 +42,22 @@
 /* Navigation Tabs */
 .rnav-links-container {
   min-width: 0;
-  margin-left: 18px;
+  margin-left: 10px;
   margin-right: auto;
+  flex-shrink: 1;
 }
 
 .rnav-links-list {
-  gap: 8px;
+  gap: 2px;
 }
 
 .rnav-link-btn {
   height: 38px;
-  gap: 7px;
-  padding: 0 13px;
+  gap: 5px;
+  padding: 0 9px;
   border-radius: 10px;
   border: 1px solid transparent;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -99,9 +100,9 @@
 }
 
 .rnav-store-pill {
-  max-width: 165px;
-  padding: 6px 10px;
-  font-size: 12.5px;
+  max-width: 145px;
+  padding: 6px 9px;
+  font-size: 12px;
 }
 
 .rnav-store-text {

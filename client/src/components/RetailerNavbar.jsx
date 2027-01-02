@@ -105,6 +105,8 @@ const RetailerNavbar = ({
             ? "inventory"
             : location.pathname.includes("/pickups")
             ? "pickups"
+            : location.pathname.includes("/requests")
+            ? "requests"
             : "operations");
 
     useEffect(() => {
