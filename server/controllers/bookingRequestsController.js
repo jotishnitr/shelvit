@@ -53,9 +53,9 @@ const postBookingRequest = async (req, res) => {
         }
 
         const insertQuery = `
-            INSERT INTO booking_requests (user_id, product_id, store_id, store_inventory_id)
+            INSERT INTO booking_requests (user_id, product_id, store_id, inventory_id)
             VALUES ($1, $2, $3, $4)
-            RETURNING id, user_id, product_id, store_id, store_inventory_id, status, expires_at, created_at;
+            RETURNING id, user_id, product_id, store_id, inventory_id, status, expires_at, created_at;
         `;
 
         const { rows } = await pool.query(insertQuery, [
@@ -120,7 +120,7 @@ const getPartnerBookingRequests = async (req, res) => {
                     br.user_id,
                     br.product_id,
                     br.store_id,
-                    br.store_inventory_id,
+                    br.inventory_id,
                     br.status,
                     br.created_at,
                     br.expires_at,
@@ -136,7 +136,7 @@ const getPartnerBookingRequests = async (req, res) => {
                INNER JOIN stores s ON s.id = br.store_id
                LEFT JOIN users u ON u.id = br.user_id
                LEFT JOIN products p ON p.id = br.product_id
-               LEFT JOIN store_inventory si ON si.id = br.store_inventory_id
+               LEFT JOIN store_inventory si ON si.id = br.inventory_id
                WHERE s.owner_id = $1
                  AND br.store_id = $2
                  AND br.status = 'pending'
@@ -146,7 +146,7 @@ const getPartnerBookingRequests = async (req, res) => {
                     br.user_id,
                     br.product_id,
                     br.store_id,
-                    br.store_inventory_id,
+                    br.inventory_id,
                     br.status,
                     br.created_at,
                     br.expires_at,
@@ -162,7 +162,7 @@ const getPartnerBookingRequests = async (req, res) => {
                INNER JOIN stores s ON s.id = br.store_id
                LEFT JOIN users u ON u.id = br.user_id
                LEFT JOIN products p ON p.id = br.product_id
-               LEFT JOIN store_inventory si ON si.id = br.store_inventory_id
+               LEFT JOIN store_inventory si ON si.id = br.inventory_id
                WHERE s.owner_id = $1
                  AND br.status = 'pending'
                ORDER BY br.created_at DESC;`;
@@ -226,7 +226,7 @@ const updateBookingRequest = async (req, res) => {
                 br.user_id,
                 br.product_id,
                 br.store_id,
-                br.store_inventory_id,
+                br.inventory_id,
                 br.status,
                 p.name AS product_name,
                 p.edition_specs AS product_edition,
@@ -261,7 +261,7 @@ const updateBookingRequest = async (req, res) => {
                      updated_at = NOW()
                  WHERE id = $1 AND stock_count > 0
                  RETURNING id, price, mrp, advance_amount, stock_count`,
-                [bookingReq.store_inventory_id]
+                [bookingReq.inventory_id]
             );
 
             if (invRes.rows.length === 0) {
@@ -310,7 +310,7 @@ const updateBookingRequest = async (req, res) => {
                 `UPDATE booking_requests
                  SET status = 'accepted'
                  WHERE id = $1
-                 RETURNING id, user_id, store_id, product_id, store_inventory_id, status`,
+                 RETURNING id, user_id, store_id, product_id, inventory_id, status`,
                 [requestId]
             );
             const updatedRequest = updateReqRes.rows[0];
@@ -333,7 +333,7 @@ const updateBookingRequest = async (req, res) => {
                 payload: {
                     storeId: updatedRequest.store_id,
                     productId: updatedRequest.product_id,
-                    inventoryId: updatedRequest.store_inventory_id,
+                    inventoryId: updatedRequest.inventory_id,
                     remainingStock: inv.stock_count,
                 },
             };
@@ -366,7 +366,7 @@ const updateBookingRequest = async (req, res) => {
             `UPDATE booking_requests
              SET status = 'rejected'
              WHERE id = $1
-             RETURNING id, user_id, store_id, product_id, store_inventory_id, status`,
+             RETURNING id, user_id, store_id, product_id, inventory_id, status`,
             [requestId]
         );
         const updatedRequest = rejectRes.rows[0];
