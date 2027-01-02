@@ -57,26 +57,8 @@ export function useWebSocketSync() {
                 try {
                     const data = JSON.parse(event.data);
                     if (data.type === "CHAT_MESSAGE" && data.payload) {
-                        const msg = data.payload;
-                        if (msg.sender_role && msg.sender_role !== role && msg.booking_id) {
-                            const storageKey =
-                                role === "store"
-                                    ? "shelvit-unread-chat-store"
-                                    : "shelvit-unread-chat-user";
-                            try {
-                                const current = JSON.parse(
-                                    sessionStorage.getItem(storageKey) || "{}"
-                                );
-                                const bKey = String(msg.booking_id);
-                                current[bKey] = (Number(current[bKey]) || 0) + 1;
-                                sessionStorage.setItem(storageKey, JSON.stringify(current));
-                            } catch {
-                                // Ignore storage errors
-                            }
-                        }
-
                         window.dispatchEvent(
-                            new CustomEvent("shelvit-chat-message", { detail: msg })
+                            new CustomEvent("shelvit-chat-message", { detail: data.payload })
                         );
                     }
                     if (data && BOOKING_WS_EVENTS.has(data.type)) {

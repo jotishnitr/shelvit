@@ -195,25 +195,34 @@ function Dashboard({ onQuickSearch }) {
         return onDataRefresh(() => setRefreshKey((k) => k + 1));
     }, []);
 
-    // Track unread chat messages from storekeepers on the Shopper Dashboard
-    useEffect(() => {
-        function handleIncomingChat(event) {
-            const payload = event.detail;
-            if (!payload || payload.sender_role !== "store") return;
-            const bId = Number(payload.booking_id);
-            if (!bId) return;
-            if (chatBooking && Number(chatBooking.bookingId) === bId) return;
+    async function fetchUnreadChats() {
+        if (!isSignedIn || !userId) return;
+        try {
+            const res = await apiFetch("/api/chat/unread?role=user");
+            if (!res.ok) return;
+            const counts = await res.json();
+            if (chatBooking?.bookingId) {
+                delete counts[String(chatBooking.bookingId)];
+                delete counts[chatBooking.bookingId];
+            }
+            setUnreadChatCounts(counts || {});
+        } catch {
+            // ignore transient errors
+        }
+    }
 
-            setUnreadChatCounts((prev) => ({
-                ...prev,
-                [bId]: (prev[bId] || 0) + 1,
-            }));
+    // Load unread chat counts from DB on mount, page switch, and incoming WebSocket message
+    useEffect(() => {
+        fetchUnreadChats();
+
+        function handleIncomingChat() {
+            fetchUnreadChats();
         }
 
         window.addEventListener("shelvit-chat-message", handleIncomingChat);
         return () =>
             window.removeEventListener("shelvit-chat-message", handleIncomingChat);
-    }, [chatBooking?.bookingId]);
+    }, [isSignedIn, userId, chatBooking?.bookingId, refreshKey]);
 
     function requireAuth() {
         if (!isSignedIn) {

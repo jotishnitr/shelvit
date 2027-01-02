@@ -75,7 +75,7 @@ export default function ChatModal({
 
         if (externalMessages === null && bookingId) {
             setLoading(true);
-            apiFetch(`/api/chat/${bookingId}`)
+            apiFetch(`/api/chat/${bookingId}?role=${encodeURIComponent(role)}`)
                 .then(async (res) => {
                     if (!res.ok) {
                         const err = await res.json().catch(() => ({}));

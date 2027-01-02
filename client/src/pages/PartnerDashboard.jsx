@@ -50,13 +50,7 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
     const [errorMsg, setErrorMsg] = useState("");
     const [isScannerOpen, setIsScannerOpen] = useState(false);
     const [chatBooking, setChatBooking] = useState(null);
-    const [unreadChatCounts, setUnreadChatCounts] = useState(() => {
-        try {
-            return JSON.parse(sessionStorage.getItem("shelvit-unread-chat-store") || "{}");
-        } catch {
-            return {};
-        }
-    });
+    const [unreadChatCounts, setUnreadChatCounts] = useState({});
     const [refreshKey, setRefreshKey] = useState(0);
 
     async function fetchDashboardData() {
@@ -172,58 +166,33 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
         return onDataRefresh(() => setRefreshKey((k) => k + 1));
     }, []);
 
-    // Track unread chat messages from shoppers on the Partner Dashboard
+    async function fetchUnreadChats() {
+        try {
+            const res = await apiFetch("/api/chat/unread?role=store");
+            if (!res.ok) return;
+            const counts = await res.json();
+            if (chatBooking?.id) {
+                delete counts[String(chatBooking.id)];
+                delete counts[chatBooking.id];
+            }
+            setUnreadChatCounts(counts || {});
+        } catch {
+            // ignore transient errors
+        }
+    }
+
+    // Load unread chat counts from DB on mount, page switch, and incoming WebSocket message
     useEffect(() => {
-        function syncUnreadFromStorage() {
-            try {
-                const stored = JSON.parse(
-                    sessionStorage.getItem("shelvit-unread-chat-store") || "{}"
-                );
-                if (chatBooking?.id) {
-                    delete stored[String(chatBooking.id)];
-                    sessionStorage.setItem(
-                        "shelvit-unread-chat-store",
-                        JSON.stringify(stored)
-                    );
-                }
-                setUnreadChatCounts(stored);
-            } catch {
-                // ignore storage errors
-            }
+        fetchUnreadChats();
+
+        function handleIncomingChat() {
+            fetchUnreadChats();
         }
 
-        function handleIncomingChat(event) {
-            const payload = event.detail;
-            if (!payload || payload.sender_role !== "user") return;
-            const bId = String(payload.booking_id);
-            if (!bId) return;
-
-            if (chatBooking && String(chatBooking.id) === bId) {
-                try {
-                    const stored = JSON.parse(
-                        sessionStorage.getItem("shelvit-unread-chat-store") || "{}"
-                    );
-                    if (stored[bId]) {
-                        delete stored[bId];
-                        sessionStorage.setItem(
-                            "shelvit-unread-chat-store",
-                            JSON.stringify(stored)
-                        );
-                    }
-                } catch {
-                    // ignore
-                }
-                return;
-            }
-
-            syncUnreadFromStorage();
-        }
-
-        syncUnreadFromStorage();
         window.addEventListener("shelvit-chat-message", handleIncomingChat);
         return () =>
             window.removeEventListener("shelvit-chat-message", handleIncomingChat);
-    }, [chatBooking?.id]);
+    }, [chatBooking?.id, refreshKey]);
 
     useEffect(() => {
         if (storesLoading) return;
@@ -262,19 +231,10 @@ export default function PartnerDashboard({ theme, onToggleTheme }) {
                         loading={loading}
                         unreadCounts={unreadChatCounts}
                         onChat={(item) => {
-                            const key = String(item.id);
                             setUnreadChatCounts((prev) => {
                                 const next = { ...prev };
-                                delete next[key];
+                                delete next[String(item.id)];
                                 delete next[item.id];
-                                try {
-                                    sessionStorage.setItem(
-                                        "shelvit-unread-chat-store",
-                                        JSON.stringify(next)
-                                    );
-                                } catch {
-                                    // ignore
-                                }
                                 return next;
                             });
                             setChatBooking(item);

@@ -41,12 +41,57 @@ async function findAuthorizedBooking(bookingId, userId) {
 }
 
 /**
+ * GET /api/chat/unread?role=user|store
+ * Returns unread message counts grouped by booking_id for the logged-in user.
+ */
+const getUnreadChatCounts = async (req, res) => {
+    const userId = Number(req.user?.id);
+    const portalRole = req.query?.role === "store" ? "store" : "user";
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+        return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    try {
+        const query =
+            portalRole === "store"
+                ? `SELECT m.booking_id, COUNT(*)::int AS unread_count
+                   FROM messages m
+                   INNER JOIN bookings b ON b.id = m.booking_id
+                   INNER JOIN stores s ON s.id = b.store_id
+                   WHERE s.owner_id = $1
+                     AND m.sender_role = 'user'
+                     AND m.is_read = false
+                   GROUP BY m.booking_id`
+                : `SELECT m.booking_id, COUNT(*)::int AS unread_count
+                   FROM messages m
+                   INNER JOIN bookings b ON b.id = m.booking_id
+                   WHERE b.user_id = $1
+                     AND m.sender_role = 'store'
+                     AND m.is_read = false
+                   GROUP BY m.booking_id`;
+
+        const { rows } = await pool.query(query, [userId]);
+        const counts = {};
+        for (const row of rows) {
+            counts[row.booking_id] = row.unread_count;
+        }
+
+        return res.status(200).json(counts);
+    } catch (error) {
+        console.error("Error in getUnreadChatCounts:", error);
+        return res.status(500).json({ error: "Failed to fetch unread chat counts" });
+    }
+};
+
+/**
  * GET /api/chat/:bookingId
- * Returns all messages for a booking ordered oldest -> newest.
+ * Marks messages from the other party as read and returns all messages for a booking.
  */
 const getChatMessages = async (req, res) => {
     const userId = Number(req.user?.id);
     const bookingId = Number(req.params.bookingId);
+    const viewerRole = req.query?.role === "store" ? "store" : req.query?.role === "user" ? "user" : null;
 
     if (!Number.isInteger(userId) || userId <= 0) {
         return res.status(401).json({ error: "Unauthorized" });
@@ -61,6 +106,18 @@ const getChatMessages = async (req, res) => {
             return res.status(authCheck.status).json({ error: authCheck.error });
         }
 
+        const otherRole = (viewerRole || authCheck.senderRole) === "store" ? "user" : "store";
+
+        // Mark incoming unread messages as read when opening this chat
+        await pool.query(
+            `UPDATE messages
+             SET is_read = true
+             WHERE booking_id = $1
+               AND sender_role = $2
+               AND is_read = false`,
+            [bookingId, otherRole]
+        );
+
         const { rows } = await pool.query(
             `SELECT
                 id,
@@ -69,6 +126,7 @@ const getChatMessages = async (req, res) => {
                 sender_role,
                 sender_name,
                 text,
+                is_read,
                 created_at
              FROM messages
              WHERE booking_id = $1
@@ -153,6 +211,7 @@ const postChatMessage = async (req, res) => {
 };
 
 module.exports = {
+    getUnreadChatCounts,
     getChatMessages,
     postChatMessage,
 };
